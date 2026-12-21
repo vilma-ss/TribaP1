@@ -1,0 +1,1 @@
+https://pypy.org/compat.html -- zasto pypy nije dobra opcija
