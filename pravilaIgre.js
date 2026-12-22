@@ -10,7 +10,7 @@ function suKolinearne(a, b, c) {
   return orijentacija(a, b, c) === 0;
 }
 
-function dodirujuSe(p, q, r, s) {
+function straniceSeDodiruju(p, q, r, s) {
   const pqr = orijentacija(p, q, r);
   const pqs = orijentacija(p, q, s);
   const pq = pqr * pqs;
@@ -21,6 +21,25 @@ function dodirujuSe(p, q, r, s) {
   if (Math.max(p.kolona, q.kolona) < Math.min(r.kolona, s.kolona)) return false;
   if (Math.max(r.kolona, s.kolona) < Math.min(p.kolona, q.kolona)) return false;
   if (Math.max(p.red, q.red) < Math.min(r.red, s.red)) return false;
-  if (Math.max(p.red, q.red) < Math.min(r.red, s.red)) return false;
+  if (Math.max(r.red, s.red) < Math.min(p.red, q.red)) return false;
   else return true;
+}
+
+function stranice(t) {
+  return [
+    [t.a, t.b],
+    [t.b, t.c],
+    [t.c, t.a],
+  ];
+}
+
+function trougloviSeDodiruju(t1, t2) {
+  const stranicePrvog = stranice(t1);
+  const straniceDrugog = stranice(t2);
+  for (const s1 of stranicePrvog) {
+    for (const s2 of straniceDrugog) {
+      if (straniceSeDodiruju(s1[0], s1[1], s2[0], s2[1])) return true;
+    }
+  }
+  return false;
 }

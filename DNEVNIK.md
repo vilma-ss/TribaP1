@@ -8,4 +8,5 @@ Zavrsen fajl aplikacija.js.
 Pocinjem rad na pravilaIgre.js gdje se radi provjera trouglova i odbijaju nedozovljene pozicije.
 
 1. sve 3 tacke nisu na istoj pravoj - provjera jesu li kolone/redovi isti za sve tacke radi ali samo za horizontalne i vertikalne prave. Moze biti i preko y=kx+n pa porediti k ali moze dovesti do dijeljenja s nulom. Umjesto toga ide vektorski prozivod za vektore AB i AC gdje je tacka z=0, ako je on jednak 0 one su kolinearne. Tad se ne dozvoljava crtanje, ispisuje upozorenje i prazni lista tacaka.
-2. pamcenje igraca i naizmjenicnost -
+2. pamcenje igraca i naizmjenicnost - stavljene dvije boje i varijabla za trenutnog igraca koje se izmjenjuju pri svakom crtanju. Dodana funkcija za provjeru da li se dodiruju stranice.
+3. provjera da novi trougao ne dodiruje stare - funkcija koja pamti stranice.
