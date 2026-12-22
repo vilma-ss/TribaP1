@@ -74,24 +74,24 @@ platno.addEventListener("click", function (e) {
     nacrtajTrougao(izabraneTacke[0], izabraneTacke[1], izabraneTacke[2]);
     izabraneTacke = [];
   }
+  izabraneTacke = [];
 });
 
 // crtanje trougla
 function nacrtajTrougao(a, b, c) {
-  x_a = rub + a.kolona * razmak;
-  y_a = rub + a.red * razmak;
+  const x_a = rub + a.kolona * razmak;
+  const y_a = rub + a.red * razmak;
 
-  x_b = rub + b.kolona * razmak;
-  y_b = rub + c.red * razmak;
+  const x_b = rub + b.kolona * razmak;
+  const y_b = rub + b.red * razmak;
 
-  x_c = rub + c.kolona * razmak;
-  y_c = rub + c.red * razmak;
+  const x_c = rub + c.kolona * razmak;
+  const y_c = rub + c.red * razmak;
 
   ctx.beginPath();
   ctx.moveTo(x_a, y_a);
   ctx.lineTo(x_b, y_b);
   ctx.lineTo(x_c, y_c);
-  ctx.lineTo(x_a, y_a);
   ctx.closePath();
   ctx.stroke();
 }
