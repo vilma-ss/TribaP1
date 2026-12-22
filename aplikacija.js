@@ -11,6 +11,7 @@ const razmak = 30;
 const rub = 40;
 let brojRedovaTable = 0;
 let brojKolonaTable = 0;
+let izabraneTacke = [];
 
 function nacrtajTacke(redovi, kolone) {
   platno.width = razmak * (kolone - 1) + 2 * rub;
@@ -51,7 +52,7 @@ pocetak.addEventListener("click", function () {
   nacrtajTacke(redovi, kolone);
 });
 
-// pravljenje trokuta na klik tacke
+// registrovanje klikova tacaka
 platno.addEventListener("click", function (e) {
   let tackaX = e.offsetX;
   let tackaY = e.offsetY;
@@ -67,5 +68,31 @@ platno.addEventListener("click", function (e) {
     return;
   }
   upozorenje.textContent = "";
-  console.log(tackaRed, tackaKolona);
+  izabraneTacke.push({ red: tackaRed, kolona: tackaKolona });
+  console.log(izabraneTacke);
 });
+
+// crtanje trougla
+function nacrtajTrougao(a, b, c) {
+  x_a = rub + a.kolona * razmak;
+  y_a = rub + a.red * razmak;
+
+  x_b = rub + b.kolona * razmak;
+  y_b = rub + c.red * razmak;
+
+  x_c = rub + c.kolona * razmak;
+  y_c = rub + c.red * razmak;
+
+  ctx.beginPath();
+  ctx.moveTo(x_a, y_a);
+  ctx.lineTo(x_b, y_b);
+  ctx.lineTo(x_c, y_c);
+  ctx.lineTo(x_a, y_a);
+  ctx.closePath();
+  ctx.stroke();
+}
+
+if (izabraneTacke.length === 3) {
+  nacrtajTrougao(izabraneTacke[0], izabraneTacke[1], izabraneTacke[2]);
+  izabraneTacke = [];
+}
