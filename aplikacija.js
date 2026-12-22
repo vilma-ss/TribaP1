@@ -12,6 +12,7 @@ const rub = 40;
 let brojRedovaTable = 0;
 let brojKolonaTable = 0;
 let izabraneTacke = [];
+let igracNaPotezu = 1;
 
 function nacrtajTacke(redovi, kolone) {
   platno.width = razmak * (kolone - 1) + 2 * rub;
@@ -79,14 +80,20 @@ platno.addEventListener("click", function (e) {
       upozorenje.textContent = "Sve tri tacke su na istoj pravoj";
       izabraneTacke = [];
       return;
-    } else nacrtajTrougao(a, b, c);
+    } else {
+      const boja = "#ffa6d9";
+      if (igracNaPotezu === 2) boja = "#1b3644";
+      nacrtajTrougao(a, b, c);
+    }
     izabraneTacke = [];
     upozorenje.textContent = "";
+    if (igracNaPotezu === 1) igracNaPotezu = 2;
+    else igracNaPotezu = 1;
   }
 });
 
 // crtanje trougla
-function nacrtajTrougao(a, b, c) {
+function nacrtajTrougao(a, b, c, boja) {
   const x_a = rub + a.kolona * razmak;
   const y_a = rub + a.red * razmak;
 
@@ -101,5 +108,7 @@ function nacrtajTrougao(a, b, c) {
   ctx.lineTo(x_b, y_b);
   ctx.lineTo(x_c, y_c);
   ctx.closePath();
+  ctx.strokeStyle = boja;
+  ctx.lineWidth = 2;
   ctx.stroke();
 }
