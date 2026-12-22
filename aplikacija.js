@@ -4,7 +4,7 @@ const brojRedova = document.getElementById("redovi");
 const brojKolona = document.getElementById("kolone");
 const pocetak = document.getElementById("pocetak");
 const upozorenje = document.getElementById("upozorenje");
-//console.log("test2");
+const naPotezu = document.getElementById("na-potezu");
 
 // funkcija za crtanje tacke
 const razmak = 30;
@@ -13,6 +13,7 @@ let brojRedovaTable = 0;
 let brojKolonaTable = 0;
 let izabraneTacke = [];
 let igracNaPotezu = 1;
+let odigraniTrouglovi = [];
 
 function nacrtajTacke(redovi, kolone) {
   platno.width = razmak * (kolone - 1) + 2 * rub;
@@ -30,7 +31,6 @@ function nacrtajTacke(redovi, kolone) {
     y += razmak;
   }
 }
-//nacrtajTacke(20, 20);
 
 //crtanje tacaka na klik dugmeta za pocetak
 pocetak.addEventListener("click", function () {
@@ -52,6 +52,9 @@ pocetak.addEventListener("click", function () {
   brojKolonaTable = kolone;
   nacrtajTacke(redovi, kolone);
   izabraneTacke = [];
+  odigraniTrouglovi = [];
+  igracNaPotezu = 1;
+  ispisiIgraca();
 });
 
 // registrovanje klikova tacaka
@@ -72,6 +75,7 @@ platno.addEventListener("click", function (e) {
   upozorenje.textContent = "";
   izabraneTacke.push({ red: tackaRed, kolona: tackaKolona });
 
+  // crtanje trougla
   if (izabraneTacke.length === 3) {
     const a = izabraneTacke[0];
     const b = izabraneTacke[1];
@@ -84,11 +88,13 @@ platno.addEventListener("click", function (e) {
       let boja = "#943131";
       if (igracNaPotezu === 2) boja = "#bad2da";
       nacrtajTrougao(a, b, c, boja);
+      odigraniTrouglovi.push({ a, b, c, igrac: igracNaPotezu });
     }
     izabraneTacke = [];
     upozorenje.textContent = "";
     if (igracNaPotezu === 1) igracNaPotezu = 2;
     else igracNaPotezu = 1;
+    ispisiIgraca();
   }
 });
 
@@ -112,3 +118,12 @@ function nacrtajTrougao(a, b, c, boja) {
   ctx.lineWidth = 2;
   ctx.stroke();
 }
+
+// prikaz igraca na potezu
+function ispisiIgraca() {
+  naPotezu.textContent = "Na potezu: igrač " + igracNaPotezu;
+  if (igracNaPotezu === 1) naPotezu.style.color = "#943131";
+  else naPotezu.style.color = "#bad2da";
+}
+
+console.log(odigraniTrouglovi);
