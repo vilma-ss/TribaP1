@@ -96,8 +96,8 @@ platno.addEventListener("click", function (e) {
       let boja = "#943131";
       if (igracNaPotezu === 2) boja = "#bad2da";
       nacrtajTrougao(a, b, c, boja);
-      obojiPotrosene();
       odigraniTrouglovi.push({ a, b, c, igrac: igracNaPotezu });
+      obojiPotrosene();
     }
     izabraneTacke = [];
     upozorenje.textContent = "";
@@ -146,21 +146,13 @@ function ispisiIgraca() {
   else naPotezu.style.color = "#bad2da";
 }
 
-function pojacajTacku(redovi, kolone) {
-  platno.width = razmak * (kolone - 1) + 2 * rub;
-  platno.height = razmak * (redovi - 1) + 2 * rub;
-  let y = rub;
-  for (let i = 0; i < redovi; i++) {
-    let x = rub;
-    for (let j = 0; j < kolone; j++) {
-      ctx.fillStyle = "#a07e63";
-      ctx.beginPath();
-      ctx.arc(x, y, 5, 0, Math.PI * 2);
-      ctx.fill();
-      x += razmak;
-    }
-    y += razmak;
-  }
+function pojacajTacku(red, kolona) {
+  const x = rub + kolona * razmak;
+  const y = rub + red * razmak;
+  ctx.fillStyle = "#a07e63";
+  ctx.beginPath();
+  ctx.arc(x, y, 5, 0, Math.PI * 2);
+  ctx.fill();
 }
 
 function obojiPotrosene() {
