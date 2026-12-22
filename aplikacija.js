@@ -14,6 +14,8 @@ let brojKolonaTable = 0;
 let izabraneTacke = [];
 let igracNaPotezu = 1;
 let odigraniTrouglovi = [];
+let igraUToku = false;
+let pobjednik = 1;
 
 function nacrtajTacke(redovi, kolone) {
   platno.width = razmak * (kolone - 1) + 2 * rub;
@@ -51,6 +53,7 @@ pocetak.addEventListener("click", function () {
   brojRedovaTable = redovi;
   brojKolonaTable = kolone;
   nacrtajTacke(redovi, kolone);
+  igraUToku = true;
   izabraneTacke = [];
   odigraniTrouglovi = [];
   igracNaPotezu = 1;
@@ -59,6 +62,7 @@ pocetak.addEventListener("click", function () {
 
 // registrovanje klikova tacaka
 platno.addEventListener("click", function (e) {
+  if (!igraUToku) return;
   let tackaX = e.offsetX;
   let tackaY = e.offsetY;
   let tackaKolona = Math.round((tackaX - rub) / razmak);
@@ -99,6 +103,12 @@ platno.addEventListener("click", function (e) {
     if (igracNaPotezu === 1) igracNaPotezu = 2;
     else igracNaPotezu = 1;
     ispisiIgraca();
+    if (!postojiPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi)) {
+      igraUToku = false;
+      if (igracNaPotezu === 1) pobjednik = 2;
+      else pobjednik === 1;
+      naPotezu.textContent = `Pobjednik je igrac ${pobjednik}`;
+    }
   }
 });
 
