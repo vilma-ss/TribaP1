@@ -84,7 +84,7 @@ platno.addEventListener("click", function (e) {
       upozorenje.textContent = "Sve tri tacke su na istoj pravoj";
       izabraneTacke = [];
       return;
-    } else if (dodirujeNeki({ a, b, c }, odigraniTrouglovi)) {
+    } else if (jedanDodirujeDrugi({ a, b, c }, odigraniTrouglovi)) {
       upozorenje.textContent = "Trouglovi se dodiruju. Nacrtajte neki drugi";
       izabraneTacke = [];
       return;

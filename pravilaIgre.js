@@ -53,8 +53,8 @@ function jedanDodirujeDrugi(novi, odigrani) {
 
 function tackaSlobodna(t, odigrani) {
   for (const trougao of odigrani) {
-    for (const stranica of trougao) {
-      if (straniceSeDodiruju(t, t, s[0], s[1])) return false;
+    for (const stranica of stranice(trougao)) {
+      if (straniceSeDodiruju(t, t, stranica[0], stranica[1])) return false;
     }
   }
   return true;
@@ -73,7 +73,7 @@ function postojiPotez(redovi, kolone, odigrani) {
       for (let k = j + 1; k < slobodne.length; k++) {
         let a = slobodne[i];
         let b = slobodne[j];
-        let c = slboodne[k];
+        let c = slobodne[k];
         if (
           !suKolinearne(a, b, c) &&
           !jedanDodirujeDrugi({ a, b, c }, odigrani)
