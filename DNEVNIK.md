@@ -7,4 +7,4 @@ Zavrsen fajl aplikacija.js.
 22.12.2026.
 Pocinjem rad na pravilaIgre.js gdje se radi provjera trouglova i odbijaju nedozovljene pozicije.
 
-1. sve 3 tacke nisu na istoj pravoj - provjera jesu li kolone/redovi isti za sve tacke radi ali samo za horizontalne i vertikalne prave.
+1. sve 3 tacke nisu na istoj pravoj - provjera jesu li kolone/redovi isti za sve tacke radi ali samo za horizontalne i vertikalne prave. umjesto toga ide vektorski prozivod za vektore AB i AC gdje je tacka z=0, ako je on jednak 0 one su kolinearne. Tad se ne dozvoljava crtanje, ispisuje upozorenje i prazni lista tacaka.

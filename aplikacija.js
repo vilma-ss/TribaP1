@@ -72,8 +72,16 @@ platno.addEventListener("click", function (e) {
   izabraneTacke.push({ red: tackaRed, kolona: tackaKolona });
 
   if (izabraneTacke.length === 3) {
-    nacrtajTrougao(izabraneTacke[0], izabraneTacke[1], izabraneTacke[2]);
+    const a = izabraneTacke[0];
+    const b = izabraneTacke[1];
+    const c = izabraneTacke[2];
+    if (kolinearnost(a, b, c) === 0) {
+      upozorenje.textContent = "Sve tri tacke su na istoj pravoj";
+      izabraneTacke = [];
+      return;
+    } else nacrtajTrougao(a, b, c);
     izabraneTacke = [];
+    upozorenje.textContent = "";
   }
 });
 
