@@ -146,12 +146,28 @@ function ispisiIgraca() {
   else naPotezu.style.color = "#bad2da";
 }
 
+function pojacajTacku(redovi, kolone) {
+  platno.width = razmak * (kolone - 1) + 2 * rub;
+  platno.height = razmak * (redovi - 1) + 2 * rub;
+  let y = rub;
+  for (let i = 0; i < redovi; i++) {
+    let x = rub;
+    for (let j = 0; j < kolone; j++) {
+      ctx.fillStyle = "#a07e63";
+      ctx.beginPath();
+      ctx.arc(x, y, 5, 0, Math.PI * 2);
+      ctx.fill();
+      x += razmak;
+    }
+    y += razmak;
+  }
+}
+
 function obojiPotrosene() {
-  for (let i = 0; i < brojRedova; i++) {
-    for (let j = 0; j < brojKolona; j++) {
-      if (!tackaSlobodna(i, j, odigraniTrouglovi)) {
-        nacrtajTacke(i, j);
-        ctx.fillStyle = "#a07e63";
+  for (let i = 0; i < brojRedovaTable; i++) {
+    for (let j = 0; j < brojKolonaTable; j++) {
+      if (!tackaSlobodna({ red: i, kolona: j }, odigraniTrouglovi)) {
+        pojacajTacku(i, j);
       }
     }
   }
