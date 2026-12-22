@@ -54,10 +54,10 @@ platno.addEventListener("click", function (e) {
   let tackaKolona = Math.round((tackaX - rub) / razmak);
   let tackaRed = Math.round((tackaY - rub) / razmak);
   if (
-    tackaKolona === 0 ||
-    tackaKolona > kolone ||
-    tackaRed === 0 ||
-    tackaRed > redovi
+    tackaKolona < 0 ||
+    tackaKolona >= kolone ||
+    tackaRed < 0 ||
+    tackaRed >= redovi
   ) {
     upozorenje.textContent = "Niste kliknuli na tacku";
     return;
