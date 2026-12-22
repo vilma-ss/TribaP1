@@ -50,6 +50,7 @@ pocetak.addEventListener("click", function () {
   brojRedovaTable = redovi;
   brojKolonaTable = kolone;
   nacrtajTacke(redovi, kolone);
+  izabraneTacke = [];
 });
 
 // registrovanje klikova tacaka
@@ -74,7 +75,6 @@ platno.addEventListener("click", function (e) {
     nacrtajTrougao(izabraneTacke[0], izabraneTacke[1], izabraneTacke[2]);
     izabraneTacke = [];
   }
-  izabraneTacke = [];
 });
 
 // crtanje trougla

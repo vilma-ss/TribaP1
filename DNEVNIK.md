@@ -2,3 +2,9 @@
 Kreiran novi repozitorij kako bih sama napisala kod uz pomoć Clauda, prvi je on napunio rješenjima sto mi nije bio cilj. Ostao je aktivan i ispunjen. za potrebe poređenja.
 Za projekat sam se odlučila za igricu Triba.
 Kao programski jezik za izvedbu igrice odabrala sam JavaScript. Razlog za to je brzina: mjerenja koja je proveo Claude nad generisanim kodovima napisanim u Pythonu i JavaScriptu pokazala su da je program napisan u JS i testiran u Node.js 7 do 20 puta brži, u zavisnosti od količine računanja. Razlog zato je JIT (Just-In-Time compiler) koji browser koristi pri pokretanju JS koda. Pronašla sam i verzije Pythona koje koriste JIT, međutim one zahtijevaju dodatnu instalaciju. Također, bile bi potrebne biblioteke za grafiku (tkinter ili pygame). U JS se to lako rješava sa HTML i CSS fajlovima. Također trenutno slušam i predemt Web programiranje pa mi je taj način "svjež". Kroz taj predmet prošli smo i canvas pa mi savršeno odgovara za rad s igricom. Opcija je bila i SVG, ali s canvasom sam bolje upoznata.
+Pocela sam brainstormingom i skicom projekta, sta on sve podrazumijeva. Podrazumijevaju se HTML i CSS za frontend aplikacije. Od JS potreban je jedan fajl koji pokriva interakciju s korisnikom, tj reakcije na klik korisnika. Drugi JS fajl sluzi za pravila igre, tj da nisu sve tri tacke na istoj pravoj, da se trouglovi ne sijeku ni dodiruju, nemaju zajednicki vrh, da vrh ne lezi na stranici postojeceg.
+Zavrsen fajl aplikacija.js.
+22.12.2026.
+Pocinjem rad na pravilaIgre.js gdje se radi provjera trouglova i odbijaju nedozovljene pozicije.
+
+1. sve 3 tacke nisu na istoj pravoj - provjera jesu li kolone/redovi isti za sve tacke radi ali samo za horizontalne i vertikalne prave.

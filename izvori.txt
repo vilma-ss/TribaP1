@@ -1,1 +1,3 @@
 https://pypy.org/compat.html -- zasto pypy nije dobra opcija
+https://www.sunshine2k.de/articles/Notes_PerpDotProduct_R2.pdf //perp vektorski proizvod za tacke na istoj pravoj
+https://mlforbeginners.com/cross-product-of-2d-vectors-complete-guide/ // isto
