@@ -21,7 +21,7 @@ function nacrtajTacke(redovi, kolone) {
   for (let i = 0; i < redovi; i++) {
     let x = rub;
     for (let j = 0; j < kolone; j++) {
-      ctx.fillStyle = "red";
+      ctx.fillStyle = "#d9bda6";
       ctx.beginPath();
       ctx.arc(x, y, 5, 0, Math.PI * 2);
       ctx.fill();
@@ -81,9 +81,9 @@ platno.addEventListener("click", function (e) {
       izabraneTacke = [];
       return;
     } else {
-      const boja = "#ffa6d9";
-      if (igracNaPotezu === 2) boja = "#1b3644";
-      nacrtajTrougao(a, b, c);
+      let boja = "#943131";
+      if (igracNaPotezu === 2) boja = "#bad2da";
+      nacrtajTrougao(a, b, c, boja);
     }
     izabraneTacke = [];
     upozorenje.textContent = "";
