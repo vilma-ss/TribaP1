@@ -80,7 +80,7 @@ platno.addEventListener("click", function (e) {
     const a = izabraneTacke[0];
     const b = izabraneTacke[1];
     const c = izabraneTacke[2];
-    if (kolinearnost(a, b, c) === 0) {
+    if (suKolinearne(a, b, c)) {
       upozorenje.textContent = "Sve tri tacke su na istoj pravoj";
       izabraneTacke = [];
       return;
