@@ -44,9 +44,43 @@ function trougloviSeDodiruju(t1, t2) {
   return false;
 }
 
-function dodirujeNeki(novi, odigrani) {
+function jedanDodirujeDrugi(novi, odigrani) {
   for (const trougao of odigrani) {
     if (trougloviSeDodiruju(novi, trougao)) return true;
+  }
+  return false;
+}
+
+function tackaSlobodna(t, odigrani) {
+  for (const trougao of odigrani) {
+    for (const stranica of trougao) {
+      if (straniceSeDodiruju(t, t, s[0], s[1])) return false;
+    }
+  }
+  return true;
+}
+
+function postojiPotez(redovi, kolone, odigrani) {
+  let slobodne = [];
+  for (let i = 0; i < redovi; i++) {
+    for (let j = 0; j < kolone; j++) {
+      let trenutna = { kolona: j, red: i };
+      if (tackaSlobodna(trenutna, odigrani)) slobodne.push(trenutna);
+    }
+  }
+  for (let i = 0; i < slobodne.length; i++) {
+    for (let j = i + 1; j < slobodne.length; j++) {
+      for (let k = j + 1; k < slobodne.length; k++) {
+        let a = slobodne[i];
+        let b = slobodne[j];
+        let c = slboodne[k];
+        if (
+          !suKolinearne(a, b, c) &&
+          !jedanDodirujeDrugi({ a, b, c }, odigrani)
+        )
+          return true;
+      }
+    }
   }
   return false;
 }
