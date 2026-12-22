@@ -43,3 +43,10 @@ function trougloviSeDodiruju(t1, t2) {
   }
   return false;
 }
+
+function dodirujeNeki(novi, odigrani) {
+  for (const trougao of odigrani) {
+    if (trougloviSeDodiruju(novi, trougao)) return true;
+  }
+  return false;
+}
