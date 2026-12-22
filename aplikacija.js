@@ -69,7 +69,11 @@ platno.addEventListener("click", function (e) {
   }
   upozorenje.textContent = "";
   izabraneTacke.push({ red: tackaRed, kolona: tackaKolona });
-  console.log(izabraneTacke);
+
+  if (izabraneTacke.length === 3) {
+    nacrtajTrougao(izabraneTacke[0], izabraneTacke[1], izabraneTacke[2]);
+    izabraneTacke = [];
+  }
 });
 
 // crtanje trougla
@@ -90,9 +94,4 @@ function nacrtajTrougao(a, b, c) {
   ctx.lineTo(x_a, y_a);
   ctx.closePath();
   ctx.stroke();
-}
-
-if (izabraneTacke.length === 3) {
-  nacrtajTrougao(izabraneTacke[0], izabraneTacke[1], izabraneTacke[2]);
-  izabraneTacke = [];
 }
