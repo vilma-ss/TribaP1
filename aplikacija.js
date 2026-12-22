@@ -9,6 +9,8 @@ const upozorenje = document.getElementById("upozorenje");
 // funkcija za crtanje tacke
 const razmak = 30;
 const rub = 40;
+let brojRedovaTable = 0;
+let brojKolonaTable = 0;
 
 function nacrtajTacke(redovi, kolone) {
   platno.width = razmak * (kolone - 1) + 2 * rub;
@@ -44,6 +46,8 @@ pocetak.addEventListener("click", function () {
     return;
   }
   upozorenje.textContent = "";
+  brojRedovaTable = redovi;
+  brojKolonaTable = kolone;
   nacrtajTacke(redovi, kolone);
 });
 
