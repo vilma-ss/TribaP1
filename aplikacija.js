@@ -96,6 +96,7 @@ platno.addEventListener("click", function (e) {
       let boja = "#943131";
       if (igracNaPotezu === 2) boja = "#bad2da";
       nacrtajTrougao(a, b, c, boja);
+      obojiPotrosene();
       odigraniTrouglovi.push({ a, b, c, igrac: igracNaPotezu });
     }
     izabraneTacke = [];
@@ -105,8 +106,13 @@ platno.addEventListener("click", function (e) {
     ispisiIgraca();
     if (!postojiPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi)) {
       igraUToku = false;
-      if (igracNaPotezu === 1) pobjednik = 2;
-      else pobjednik === 1;
+      if (igracNaPotezu === 1) {
+        pobjednik = 2;
+        naPotezu.style.color = "#bad2da";
+      } else {
+        pobjednik = 1;
+        naPotezu.style.color = "#943131";
+      }
       naPotezu.textContent = `Pobjednik je igrac ${pobjednik}`;
     }
   }
@@ -140,4 +146,13 @@ function ispisiIgraca() {
   else naPotezu.style.color = "#bad2da";
 }
 
-console.log(odigraniTrouglovi);
+function obojiPotrosene() {
+  for (let i = 0; i < brojRedova; i++) {
+    for (let j = 0; j < brojKolona; j++) {
+      if (!tackaSlobodna(i, j, odigraniTrouglovi)) {
+        nacrtajTacke(i, j);
+        ctx.fillStyle = "#a07e63";
+      }
+    }
+  }
+}
