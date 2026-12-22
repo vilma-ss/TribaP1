@@ -14,3 +14,5 @@ Pocinjem rad na pravilaIgre.js gdje se radi provjera trouglova i odbijaju nedozo
 
 ispis pobjednika iz pravilaIgre
 Osnovni gameplay zavrsen
+
+5. Konstrukcija slucajnog igraca sa seed. JS ga nema implementiranog u Math.random., pa razmatram druge opcije. U obzir je dosla biblioteka seedrandom i razni algoritmi nadjeni na Stack Overflow i GitHubu, od kojih je prema procjeni Clauda, s mojom potvrdom odabran
