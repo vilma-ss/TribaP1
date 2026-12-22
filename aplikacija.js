@@ -11,21 +11,7 @@ const razmak = 30;
 const rub = 40;
 
 function nacrtajTacke(redovi, kolone) {
-  const redovi = Number(brojRedova.value);
-  const kolone = Number(brojKolona.value);
-  if (
-    redovi < 2 ||
-    redovi > 20 ||
-    kolone < 2 ||
-    kolone > 20 ||
-    !Number.isInteger(redovi) ||
-    !Number.isInteger(kolone)
-  ) {
-    upozorenje.textContent = "Unosi nisu u dozvoljenom intervalu";
-    return;
-  }
-
-  if (redovi.isInteger) platno.width = razmak * (kolone - 1) + 2 * rub;
+  platno.width = razmak * (kolone - 1) + 2 * rub;
   platno.height = razmak * (redovi - 1) + 2 * rub;
   let y = rub;
   for (let i = 0; i < redovi; i++) {
@@ -42,6 +28,40 @@ function nacrtajTacke(redovi, kolone) {
 }
 //nacrtajTacke(20, 20);
 
+//crtanje tacaka na klik dugmeta za pocetak
 pocetak.addEventListener("click", function () {
+  const redovi = Number(brojRedova.value);
+  const kolone = Number(brojKolona.value);
+  if (
+    redovi < 2 ||
+    redovi > 20 ||
+    kolone < 2 ||
+    kolone > 20 ||
+    !Number.isInteger(redovi) ||
+    !Number.isInteger(kolone)
+  ) {
+    upozorenje.textContent = "Unosi nisu u dozvoljenom intervalu";
+    return;
+  }
+  upozorenje.textContent = "";
   nacrtajTacke(redovi, kolone);
+});
+
+// pravljenje trokuta na klik tacke
+platno.addEventListener("click", function (e) {
+  let tackaX = e.offsetX;
+  let tackaY = e.offsetY;
+  let tackaKolona = Math.round((tackaX - rub) / razmak);
+  let tackaRed = Math.round((tackaY - rub) / razmak);
+  if (
+    tackaKolona === 0 ||
+    tackaKolona > kolone ||
+    tackaRed === 0 ||
+    tackaRed > redovi
+  ) {
+    upozorenje.textContent = "Niste kliknuli na tacku";
+    return;
+  }
+  upozorenje.textContent = "";
+  console.log(tackaRed, tackaKolona);
 });
