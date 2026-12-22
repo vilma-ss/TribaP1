@@ -3,12 +3,20 @@ const ctx = platno.getContext("2d");
 //console.log("test2");
 
 // funkcija za crtanje tacke
-function nacrtajTacku(red, kolona, e) {
-  const okvir = platno.getBoundingClientRect();
-  let x = e.clientX - okvir.left;
-  let y = e.clientY - okvir.top;
-  ctx.fillStyle = "red";
-  ctx.beginPath();
-  ctx.arc(x, y, 50, 0, Math.PI * 2);
-  ctx.fill();
+const razmak = 40;
+const rub = 40;
+
+function nacrtajTacke(redovi, kolone) {
+  let y = rub;
+  for (let i = 0; i < redovi; i++) {
+    let x = rub;
+    for (let j = 0; j < kolone; j++) {
+      ctx.fillStyle = "red";
+      ctx.beginPath();
+      ctx.arc(x, y, 5, 0, Math.PI * 2);
+      ctx.fill();
+      x += razmak;
+    }
+    y += razmak;
+  }
 }
