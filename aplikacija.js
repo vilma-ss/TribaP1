@@ -107,7 +107,7 @@ platno.addEventListener("click", function (e)
     upozorenje.textContent = "";
     if (igraUToku && igracNaPotezu === 2 && vrstaIgrac2 === "slucajni") {
       const potez = slucajniPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi);
-      odigrajPotez(a, b, c);
+      odigrajPotez(potez.a, potez.b, potez.c);
     }
   }
 });
