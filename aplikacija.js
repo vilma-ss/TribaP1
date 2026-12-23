@@ -57,7 +57,7 @@ pocetak.addEventListener("click", function ()
   upozorenje.textContent = "";
   brojRedovaTable = redovi;
   brojKolonaTable = kolone;
-  vrstaIgrac2 = poljeSeed.value;
+  vrstaIgrac2 = igrac2.value;
   postaviSeed(Number(poljeSeed.value));
   nacrtajTacke(redovi, kolone);
   igraUToku = true;
@@ -105,6 +105,10 @@ platno.addEventListener("click", function (e)
     }
     izabraneTacke = [];
     upozorenje.textContent = "";
+    if (igraUToku && igracNaPotezu === 2 && vrstaIgrac2 === "slucajni") {
+      const potez = slucajniPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi);
+      odigrajPotez(a, b, c);
+    }
   }
 });
 
