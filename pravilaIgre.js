@@ -60,14 +60,19 @@ function tackaSlobodna(t, odigrani) {
   return true;
 }
 
-function postojiPotez(redovi, kolone, odigrani) {
-  let slobodne = [];
+function slobodneTacke(redovi, kolone, odigrani) {
+  let slobodne = slobodne;
   for (let i = 0; i < redovi; i++) {
     for (let j = 0; j < kolone; j++) {
-      let trenutna = { kolona: j, red: i };
+      let trenutna = { red: i, kolona: j };
       if (tackaSlobodna(trenutna, odigrani)) slobodne.push(trenutna);
     }
   }
+  return slobodne;
+}
+
+function postojiPotez(redovi, kolone, odigrani) {
+  let slobodne = slobodneTacke(redovi, kolone, odigrani);
   for (let i = 0; i < slobodne.length; i++) {
     for (let j = i + 1; j < slobodne.length; j++) {
       for (let k = j + 1; k < slobodne.length; k++) {
