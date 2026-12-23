@@ -1,5 +1,5 @@
 21.12.2026.
-Kreiran novi repozitorij kako bih sama napisala kod uz pomoć Clauda, prvi je on napunio rješenjima sto mi nije bio cilj. Ostao je aktivan i ispunjen. za potrebe poređenja.
+Kreiran novi repozitorij kako bih sama napisala kod uz pomoć Clauda, prvi je on napunio rješenjima sto mi nije bio cilj. Ostao je aktivan i ispunjen za potrebe poređenja.
 Za projekat sam se odlučila za igricu Triba.
 Kao programski jezik za izvedbu igrice odabrala sam JavaScript. Razlog za to je brzina: mjerenja koja je proveo Claude nad generisanim kodovima napisanim u Pythonu i JavaScriptu pokazala su da je program napisan u JS i testiran u Node.js 7 do 20 puta brži, u zavisnosti od količine računanja. Razlog zato je JIT (Just-In-Time compiler) koji browser koristi pri pokretanju JS koda. Pronašla sam i verzije Pythona koje koriste JIT, međutim one zahtijevaju dodatnu instalaciju. Također, bile bi potrebne biblioteke za grafiku (tkinter ili pygame). U JS se to lako rješava sa HTML i CSS fajlovima. Također trenutno slušam i predemt Web programiranje pa mi je taj način "svjež". Kroz taj predmet prošli smo i canvas pa mi savršeno odgovara za rad s igricom. Opcija je bila i SVG, ali s canvasom sam bolje upoznata.
 Pocela sam brainstormingom i skicom projekta, sta on sve podrazumijeva. Podrazumijevaju se HTML i CSS za frontend aplikacije. Od JS potreban je jedan fajl koji pokriva interakciju s korisnikom, tj reakcije na klik korisnika. Drugi JS fajl sluzi za pravila igre, tj da nisu sve tri tacke na istoj pravoj, da se trouglovi ne sijeku ni dodiruju, nemaju zajednicki vrh, da vrh ne lezi na stranici postojeceg.
@@ -16,7 +16,9 @@ Pocinjem rad na pravilaIgre.js gdje se radi provjera trouglova i odbijaju nedozo
 
 zavrsena pravilaIgre, osnovni princip igre gotov
 
-6. Pocinjem analizu za izvedbu slucajnog igraca sa seed. JS nema implementiran seed u Math.random, pa razmatram druge opcije. U obzir je dosla biblioteka seedrandom i razni algoritmi nadjeni na Stack Overflow i GitHubu, od kojih je prema procjeni Clauda, s mojom potvrdom odabran generator pseudo-nasumičnih brojeva splitmix32, autora
+6. Pocinjem analizu za izvedbu slucajnog igraca sa seed. JS nema implementiran seed u Math.random, pa razmatram druge opcije. U obzir je dosla biblioteka seedrandom i razni algoritmi nadjeni na Stack Overflow i GitHubu, od kojih je prema procjeni Clauda, s mojom potvrdom odabran generator pseudo-nasumičnih brojeva splitmix32, koji je objavljen na GitHubu (korisnik bryc). Algoritam (64-bitni) napravili su Steele, Lea i Flood. Odabran je jer je kratak, seed je jedan broj i ne preskace vrijednosti.
 
-   23.12.2026.
-   Rad na slucajnom igracu.
+23.12.2026.
+Rad na slucajnom igracu. fajl slucajniIgrac gdje je unesen splitmix32 algoritam i funkcija postaviSeed da bi se partije mogle ponoviti (potrebno kasnije). Izdvojena provjera slobodnih tacaka iz postojiPotez u zasebnu funkciju jer je potrebna na dva mjesta. Napravljen izbor poteza gdje racunar bira tri slobodne tacke do 10000 puta. Ako mu to ne uspije, onda nađe sve dozvoljene poteze i probere jedan. U aplikacija.js dodana funkcija odigrajPotez u koju je ubacen dio iz Event Listenera platna, a tu se ona samo poziva da se ne ponavlja kod. 
+Ubačen select element u index gdje korisnik bira da li igra protiv drugog korisnika ili kompjutera i polje za seed.
+Dobijeno je to da se uz iste poteze sa stranice korisnika tj igrača 1 mogu dobiti isti potezi protiv kompjutera.
