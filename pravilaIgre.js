@@ -61,7 +61,7 @@ function tackaSlobodna(t, odigrani) {
 }
 
 function slobodneTacke(redovi, kolone, odigrani) {
-  let slobodne = slobodne;
+  let slobodne = [];
   for (let i = 0; i < redovi; i++) {
     for (let j = 0; j < kolone; j++) {
       let trenutna = { red: i, kolona: j };

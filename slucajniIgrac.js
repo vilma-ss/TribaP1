@@ -21,11 +21,11 @@ function slucajniPotez(redovi, kolone, odigrani) {
   let slobodne = slobodneTacke(redovi, kolone, odigrani);
   if (slobodne.length < 3) return null;
   for (let i = 0; i < 10000; i++) {
-    let a = Math.floor(slucajanBroj() * slobodne.length);
-    let b = Math.floor(slucajanBroj() * slobodne.length);
-    let c = Math.floor(slucajanBroj() * slobodne.length);
+    let a = slobodne[Math.floor(slucajanBroj() * slobodne.length)];
+    let b = slobodne[Math.floor(slucajanBroj() * slobodne.length)];
+    let c = slobodne[Math.floor(slucajanBroj() * slobodne.length)];
+    if (!suKolinearne(a, b, c) && !jedanDodirujeDrugi({ a, b, c }, odigrani))
+      return { a, b, c };
   }
-  if (!suKolinearne(a, b, c) && !jedanDodirujeDrugi({ a, b, c }, odigrani))
-    return { a, b, c };
-  else return null;
+  return null;
 }
