@@ -14,6 +14,9 @@ Pocinjem rad na pravilaIgre.js gdje se radi provjera trouglova i odbijaju nedozo
 4. registrovanje kraja igre, kad nema vise dozvoljenih poteza
 5. ispis pobjednika iz pravilaIgre, promjena boje tacaka u tamniju nijansu da se oznaci koje se ne mogu iskoristiti nakon svakog odabranog trokuta
 
-zavrsena pravilaIgre, osnovni gameplay gotov
+zavrsena pravilaIgre, osnovni princip igre gotov
 
-6. Konstrukcija slucajnog igraca sa seed. JS ga nema implementiranog u Math.random, pa razmatram druge opcije. U obzir je dosla biblioteka seedrandom i razni algoritmi nadjeni na Stack Overflow i GitHubu, od kojih je prema procjeni Clauda, s mojom potvrdom odabran
+6. Pocinjem analizu za izvedbu slucajnog igraca sa seed. JS nema implementiran seed u Math.random, pa razmatram druge opcije. U obzir je dosla biblioteka seedrandom i razni algoritmi nadjeni na Stack Overflow i GitHubu, od kojih je prema procjeni Clauda, s mojom potvrdom odabran generator pseudo-nasumičnih brojeva splitmix32, autora
+
+   23.12.2026.
+   Rad na slucajnom igracu.
