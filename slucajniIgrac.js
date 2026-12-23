@@ -27,5 +27,7 @@ function slucajniPotez(redovi, kolone, odigrani) {
     if (!suKolinearne(a, b, c) && !jedanDodirujeDrugi({ a, b, c }, odigrani))
       return { a, b, c };
   }
-  return null;
+  let svi = sviPotezi(redovi, kolone, odigrani);
+  if (svi.length === 0) return null;
+  return svi[Math.floor(slucajanBroj() * svi.length)];
 }

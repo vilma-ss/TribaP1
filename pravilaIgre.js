@@ -89,3 +89,23 @@ function postojiPotez(redovi, kolone, odigrani) {
   }
   return false;
 }
+
+function sviPotezi(redovi, kolone, odigrani){
+  let potezi = [];
+  let slobodne = slobodneTacke(redovi, kolone, odigrani);
+  for (let i = 0; i < slobodne.length; i++) {
+    for (let j = i + 1; j < slobodne.length; j++) {
+      for (let k = j + 1; k < slobodne.length; k++) {
+        let a = slobodne[i];
+        let b = slobodne[j];
+        let c = slobodne[k];
+        if (
+          !suKolinearne(a, b, c) &&
+          !jedanDodirujeDrugi({ a, b, c }, odigrani)
+        )
+          potezi.push({ a, b, c });
+      }
+    }
+  }
+  return potezi;
+}
