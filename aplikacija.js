@@ -18,7 +18,6 @@ let odigraniTrouglovi = [];
 let igraUToku = false;
 let pobjednik = 1;
 let vrstaIgrac2 = "covjek";
-postaviSeed(Number(poljeSeed.value));
 
 // funkcija za crtanje tacke
 function nacrtajTacke(redovi, kolone)
@@ -58,6 +57,8 @@ pocetak.addEventListener("click", function ()
   upozorenje.textContent = "";
   brojRedovaTable = redovi;
   brojKolonaTable = kolone;
+  vrstaIgrac2 = poljeSeed.value;
+  postaviSeed(Number(poljeSeed.value));
   nacrtajTacke(redovi, kolone);
   igraUToku = true;
   izabraneTacke = [];
