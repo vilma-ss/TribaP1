@@ -5,8 +5,9 @@ const brojKolona = document.getElementById("kolone");
 const pocetak = document.getElementById("pocetak");
 const upozorenje = document.getElementById("upozorenje");
 const naPotezu = document.getElementById("na-potezu");
+const igrac2 = document.getElementById("igrac2");
+const poljeSeed = document.getElementById("seed");
 
-// funkcija za crtanje tacke
 const razmak = 30;
 const rub = 40;
 let brojRedovaTable = 0;
@@ -16,7 +17,10 @@ let igracNaPotezu = 1;
 let odigraniTrouglovi = [];
 let igraUToku = false;
 let pobjednik = 1;
+let vrstaIgrac2 = "covjek";
+postaviSeed(Number(poljeSeed.value));
 
+// funkcija za crtanje tacke
 function nacrtajTacke(redovi, kolone)
 {
   platno.width = razmak * (kolone - 1) + 2 * rub;
