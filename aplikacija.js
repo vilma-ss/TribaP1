@@ -159,7 +159,7 @@ function obojiPotrosene() {
   }
 }
 
-odigrajPotez(a, b, c) {
+functionodigrajPotez(a, b, c) {
   let boja = "#943131";
       if (igracNaPotezu === 2) boja = "#bad2da";
       nacrtajTrougao(a, b, c, boja);
