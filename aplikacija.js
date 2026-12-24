@@ -111,7 +111,7 @@ platno.addEventListener("click", function (e)
     nacrtajTacke(brojRedovaTable, brojKolonaTable);
     return;
   }
-  if (jeIzbacena({ red: tackaRed, kolona: tackaKolona })) {
+  if (jeIzbacena({ red: tackaRed, kolona: tackaKolona }, izbaceneTacke)) {
     upozorenje.textContent = "Tačka je izbačena";
     return;
   }
