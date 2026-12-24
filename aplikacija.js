@@ -32,7 +32,7 @@ function nacrtajTacke(redovi, kolone)
     let x = rub;
     for (let j = 0; j < kolone; j++) {
       ctx.fillStyle = "#d9bda6";
-      if (jeIzbacena({ red: i, kolona: j })) ctx.fillStyle = "#f0e8e2";
+      if (jeIzbacena({ red: i, kolona: j }, izbaceneTacke)) ctx.fillStyle = "#f0e8e2";
       ctx.beginPath();
       ctx.arc(x, y, 5, 0, Math.PI * 2);
       ctx.fill();
@@ -58,6 +58,9 @@ function ispravnaTabla()
     return false;
   }
   upozorenje.textContent = "";
+  if (redovi !== brojRedovaTable || kolone !== brojKolonaTable) {
+    izbaceneTacke = [];
+  }
   brojRedovaTable = redovi;
   brojKolonaTable = kolone;
   return true;
@@ -108,6 +111,11 @@ platno.addEventListener("click", function (e)
     nacrtajTacke(brojRedovaTable, brojKolonaTable);
     return;
   }
+  if (jeIzbacena({ red: tackaRed, kolona: tackaKolona })) {
+    upozorenje.textContent = "Tačka je izbačena";
+    return;
+  }
+  upozorenje.textContent = "";
   izabraneTacke.push({ red: tackaRed, kolona: tackaKolona });
 
   // crtanje trougla
@@ -129,7 +137,7 @@ platno.addEventListener("click", function (e)
     izabraneTacke = [];
     upozorenje.textContent = "";
     if (igraUToku && igracNaPotezu === 2 && vrstaIgrac2 === "slucajni") {
-      const potez = slucajniPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi);
+      const potez = slucajniPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke);
       odigrajPotez(potez.a, potez.b, potez.c);
     }
   }
@@ -196,7 +204,7 @@ function odigrajPotez(a, b, c)
   if (igracNaPotezu === 1) igracNaPotezu = 2;
   else igracNaPotezu = 1;
   ispisiIgraca();
-  if (!postojiPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi)) {
+  if (!postojiPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke)) {
     igraUToku = false;
     if (igracNaPotezu === 1) {
       pobjednik = 2;
