@@ -21,6 +21,8 @@ let pobjednik = 1;
 let vrstaIgrac2 = "covjek";
 let izbaceneTacke = [];
 let uredjivanje = false;
+let boja1 = "#943131"
+let boja2 = "#bad2da"
 
 // funkcija za crtanje tacke
 function nacrtajTacke(redovi, kolone)
@@ -143,6 +145,12 @@ platno.addEventListener("click", function (e)
   }
 });
 
+function bojaIgraca(igrac)
+{
+  if (igracNaPotezu === 2) return boja2;
+  else return boja1;
+}
+
 // crtanje trougla
 function nacrtajTrougao(a, b, c, boja)
 {
@@ -169,8 +177,8 @@ function nacrtajTrougao(a, b, c, boja)
 function ispisiIgraca()
 {
   naPotezu.textContent = "Na potezu: igrač " + igracNaPotezu;
-  if (igracNaPotezu === 1) naPotezu.style.color = "#943131";
-  else naPotezu.style.color = "#bad2da";
+  if (igracNaPotezu === 1) naPotezu.style.color = boja1;
+  else naPotezu.style.color = boja2;
 }
 
 function pojacajTacku(red, kolona)
@@ -183,11 +191,11 @@ function pojacajTacku(red, kolona)
   ctx.fill();
 }
 
-function obojiPotrosene()
+function obojiPotrosene(trouglovi)
 {
   for (let i = 0; i < brojRedovaTable; i++) {
     for (let j = 0; j < brojKolonaTable; j++) {
-      if (!tackaSlobodna({ red: i, kolona: j }, odigraniTrouglovi)) {
+      if (!tackaSlobodna({ red: i, kolona: j }, trouglovi)) {
         pojacajTacku(i, j);
       }
     }
@@ -196,11 +204,9 @@ function obojiPotrosene()
 
 function odigrajPotez(a, b, c)
 {
-  let boja = "#943131";
-  if (igracNaPotezu === 2) boja = "#bad2da";
-  nacrtajTrougao(a, b, c, boja);
+  nacrtajTrougao(a, b, c, bojaIgraca(igrac));
   odigraniTrouglovi.push({ a, b, c, igrac: igracNaPotezu });
-  obojiPotrosene();
+  obojiPotrosene(odigraniTrouglovi);
   if (igracNaPotezu === 1) igracNaPotezu = 2;
   else igracNaPotezu = 1;
   ispisiIgraca();
@@ -208,10 +214,10 @@ function odigrajPotez(a, b, c)
     igraUToku = false;
     if (igracNaPotezu === 1) {
       pobjednik = 2;
-      naPotezu.style.color = "#bad2da";
+      naPotezu.style.color = boja2;
     } else {
       pobjednik = 1;
-      naPotezu.style.color = "#943131";
+      naPotezu.style.color = boja1;
     }
     naPotezu.textContent = `Pobjednik je igrac ${pobjednik}`;
   }
@@ -225,3 +231,12 @@ posebna.addEventListener("click", function ()
   igraUToku = false;
   nacrtajTacke(brojRedovaTable, brojKolonaTable);
 })
+
+function prikaziPoteze(n) {
+  nacrtajTacke(redovi, kolone);
+  const dio = odigraniTrouglovi.slice(0, n);
+  for (trougao of dio){
+    nacrtajTrougao(trougao.a, trougao.b, trougao.c, bojaIgraca(igracNaPotezu));
+    
+  }
+}
