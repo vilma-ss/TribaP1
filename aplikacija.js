@@ -8,6 +8,9 @@ const naPotezu = document.getElementById("na-potezu");
 const igrac2 = document.getElementById("igrac2");
 const poljeSeed = document.getElementById("seed");
 const posebna = document.getElementById("posebna");
+const prehodni = document.getElementById("prethodni");
+const sljedeci = doc.getElementById("sljedeci");
+const pregled = document.getElementById("pregled");
 
 const razmak = 30;
 const rub = 40;
@@ -21,8 +24,9 @@ let pobjednik = 1;
 let vrstaIgrac2 = "covjek";
 let izbaceneTacke = [];
 let uredjivanje = false;
-let boja1 = "#943131"
-let boja2 = "#bad2da"
+let boja1 = "#943131";
+let boja2 = "#bad2da";
+let prikazanPotez = 0;
 
 // funkcija za crtanje tacke
 function nacrtajTacke(redovi, kolone)
@@ -74,6 +78,7 @@ function ispravnaTabla()
 //crtanje tacaka na klik dugmeta za pocetak
 pocetak.addEventListener("click", function ()
 {
+  pregled = "";
   if (!ispravnaTabla()) return;
   uredjivanje = false;
   vrstaIgrac2 = igrac2.value;
@@ -212,6 +217,7 @@ function odigrajPotez(a, b, c)
   ispisiIgraca();
   if (!postojiPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke)) {
     igraUToku = false;
+    prikazanPotez = odigraniTrouglovi.length;
     if (igracNaPotezu === 1) {
       pobjednik = 2;
       naPotezu.style.color = boja2;
@@ -241,6 +247,19 @@ function prikaziPoteze(n)
   }
   obojiPotrosene(dio);
 }
-console.log(prikaziPoteze(0));
-console.log(prikaziPoteze(1));
-console.log(prikaziPoteze(odigraniTrouglovi.length));
+
+prethodni.addEventListener("click", function ()
+{
+  if (igraUToku || uredjivanje || prikazanPotez === 0) return;
+  prikazanPotez--;
+  prikaziPoteze(prikazanPotez);
+  pregled.textContent = `Potez ${prikazanPotez} od ${odigraniTrouglovi.length}`
+})
+
+prethodni.addEventListener("click", function ()
+{
+  if (igraUToku || uredjivanje || prikazanPotez === odigraniTrouglovi.length) return;
+  prikazanPotez++;
+  prikaziPoteze(prikazanPotez);
+  pregled.textContent = `Potez ${prikazanPotez} od ${odigraniTrouglovi.length}`
+})
