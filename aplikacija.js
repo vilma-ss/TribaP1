@@ -81,9 +81,9 @@ function ispravnaTabla()
 //crtanje tacaka na klik dugmeta za početak
 pocetak.addEventListener("click", function ()
 {
-  clearTimeout(timer);
   pregled.textContent = "";
   if (!ispravnaTabla()) return;
+  clearTimeout(timer);
   uredjivanje = false;
   vrstaIgrac1 = igrac1.value;
   vrstaIgrac2 = igrac2.value;
@@ -101,6 +101,7 @@ pocetak.addEventListener("click", function ()
 platno.addEventListener("click", function (e)
 {
   if (!igraUToku && !uredjivanje) return;
+  if (igraUToku && vrstaNaPotezu() !== "covjek") return;
   let tackaX = e.offsetX;
   let tackaY = e.offsetY;
   let tackaKolona = Math.round((tackaX - rub) / razmak);
@@ -150,7 +151,7 @@ platno.addEventListener("click", function (e)
     }
     izabraneTacke = [];
     upozorenje.textContent = "";
-    if (igraUToku && igracNaPotezu === 2 && vrstaIgrac2 === "slucajni") {
+    if (igraUToku && igracNaPotezu === 2) {
       const potez = slucajniPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke);
       odigrajPotez(potez.a, potez.b, potez.c);
     }
@@ -280,7 +281,7 @@ function vrstaNaPotezu()
 function potezRacunara()
 {
   if (!igraUToku || vrstaNaPotezu() === "covjek") return;
-  potez = slucajniPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke);
+  const potez = slucajniPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke);
   odigrajPotez(potez.a, potez.b, potez.c);
   timer = setTimeout(potezRacunara, 500);
 }
