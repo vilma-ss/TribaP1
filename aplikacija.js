@@ -5,6 +5,7 @@ const brojKolona = document.getElementById("kolone");
 const pocetak = document.getElementById("pocetak");
 const upozorenje = document.getElementById("upozorenje");
 const naPotezu = document.getElementById("na-potezu");
+const igrac1 = document.getElementById("igrac1");
 const igrac2 = document.getElementById("igrac2");
 const poljeSeed = document.getElementById("seed");
 const posebna = document.getElementById("posebna");
@@ -21,12 +22,14 @@ let igracNaPotezu = 1;
 let odigraniTrouglovi = [];
 let igraUToku = false;
 let pobjednik = 1;
+let vrstaIgrac1 = "covjek";
 let vrstaIgrac2 = "covjek";
 let izbaceneTacke = [];
 let uredjivanje = false;
 let boja1 = "#943131";
 let boja2 = "#bad2da";
 let prikazanPotez = 0;
+let timer;
 
 // funkcija za crtanje tacke
 function nacrtajTacke(redovi, kolone)
@@ -75,12 +78,14 @@ function ispravnaTabla()
 
 
 
-//crtanje tacaka na klik dugmeta za pocetak
+//crtanje tacaka na klik dugmeta za početak
 pocetak.addEventListener("click", function ()
 {
+  clearTimeout(timer);
   pregled.textContent = "";
   if (!ispravnaTabla()) return;
   uredjivanje = false;
+  vrstaIgrac1 = igrac1.value;
   vrstaIgrac2 = igrac2.value;
   postaviSeed(Number(poljeSeed.value));
   nacrtajTacke(brojRedovaTable, brojKolonaTable);
@@ -89,6 +94,7 @@ pocetak.addEventListener("click", function ()
   odigraniTrouglovi = [];
   igracNaPotezu = 1;
   ispisiIgraca();
+  timer = setTimeout(potezRacunara, 500);
 });
 
 // registrovanje klikova tacaka
@@ -140,6 +146,7 @@ platno.addEventListener("click", function (e)
       return;
     } else {
       odigrajPotez(a, b, c);
+      timer = setTimeout(potezRacunara, 500);
     }
     izabraneTacke = [];
     upozorenje.textContent = "";
@@ -263,3 +270,18 @@ sljedeci.addEventListener("click", function ()
   prikaziPoteze(prikazanPotez);
   pregled.textContent = `Potez ${prikazanPotez} od ${odigraniTrouglovi.length}`
 })
+
+function vrstaNaPotezu()
+{
+  if (igracNaPotezu === 1) return vrstaIgrac1;
+  else return vrstaIgrac2;
+}
+
+function potezRacunara()
+{
+  if (!igraUToku || vrstaNaPotezu() === "covjek") return;
+  potez = slucajniPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke);
+  odigrajPotez(potez.a, potez.b, potez.c);
+  timer = setTimeout(potezRacunara, 500);
+}
+
