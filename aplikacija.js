@@ -7,6 +7,7 @@ const upozorenje = document.getElementById("upozorenje");
 const naPotezu = document.getElementById("na-potezu");
 const igrac2 = document.getElementById("igrac2");
 const poljeSeed = document.getElementById("seed");
+const posebna = document.getElementById("posebna");
 
 const razmak = 30;
 const rub = 40;
@@ -18,6 +19,8 @@ let odigraniTrouglovi = [];
 let igraUToku = false;
 let pobjednik = 1;
 let vrstaIgrac2 = "covjek";
+let izbaceneTacke = [];
+let uredjivanje = false;
 
 // funkcija za crtanje tacke
 function nacrtajTacke(redovi, kolone)
@@ -29,6 +32,7 @@ function nacrtajTacke(redovi, kolone)
     let x = rub;
     for (let j = 0; j < kolone; j++) {
       ctx.fillStyle = "#d9bda6";
+      if (jeIzbacena({ red: i, kolona: j })) ctx.fillStyle = "#f0e8e2";
       ctx.beginPath();
       ctx.arc(x, y, 5, 0, Math.PI * 2);
       ctx.fill();
@@ -66,6 +70,7 @@ function ispravnaTabla()
 pocetak.addEventListener("click", function ()
 {
   if (!ispravnaTabla()) return;
+  uredjivanje = false;
   vrstaIgrac2 = igrac2.value;
   postaviSeed(Number(poljeSeed.value));
   nacrtajTacke(brojRedovaTable, brojKolonaTable);
@@ -79,7 +84,7 @@ pocetak.addEventListener("click", function ()
 // registrovanje klikova tacaka
 platno.addEventListener("click", function (e)
 {
-  if (!igraUToku) return;
+  if (!igraUToku && !uredjivanje) return;
   let tackaX = e.offsetX;
   let tackaY = e.offsetY;
   let tackaKolona = Math.round((tackaX - rub) / razmak);
@@ -94,6 +99,15 @@ platno.addEventListener("click", function (e)
     return;
   }
   upozorenje.textContent = "";
+  if (uredjivanje) {
+    const t = { red: tackaRed, kolona: tackaKolona };
+    if (jeIzbacena(t, izbaceneTacke)) {
+      izbaceneTacke = izbaceneTacke.filter((x) => x.red !== t.red || x.kolona !== t.kolona);
+    }
+    else izbaceneTacke.push(t);
+    nacrtajTacke(brojRedovaTable, brojKolonaTable);
+    return;
+  }
   izabraneTacke.push({ red: tackaRed, kolona: tackaKolona });
 
   // crtanje trougla
@@ -194,3 +208,12 @@ function odigrajPotez(a, b, c)
     naPotezu.textContent = `Pobjednik je igrac ${pobjednik}`;
   }
 }
+
+posebna.addEventListener("click", function ()
+{
+  if (!ispravnaTabla()) return;
+  izbaceneTacke = [];
+  uredjivanje = true;
+  igraUToku = false;
+  nacrtajTacke(brojRedovaTable, brojKolonaTable);
+})
