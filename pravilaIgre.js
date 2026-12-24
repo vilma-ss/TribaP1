@@ -1,4 +1,5 @@
-function orijentacija(a, b, c) {
+function orijentacija(a, b, c)
+{
   const kb = b.kolona - a.kolona;
   const rb = b.red - a.red;
   const kc = c.kolona - a.kolona;
@@ -6,11 +7,13 @@ function orijentacija(a, b, c) {
   return kb * rc - kc * rb;
 }
 
-function suKolinearne(a, b, c) {
+function suKolinearne(a, b, c)
+{
   return orijentacija(a, b, c) === 0;
 }
 
-function straniceSeDodiruju(p, q, r, s) {
+function straniceSeDodiruju(p, q, r, s)
+{
   const pqr = orijentacija(p, q, r);
   const pqs = orijentacija(p, q, s);
   const pq = pqr * pqs;
@@ -25,7 +28,8 @@ function straniceSeDodiruju(p, q, r, s) {
   else return true;
 }
 
-function stranice(t) {
+function stranice(t)
+{
   return [
     [t.a, t.b],
     [t.b, t.c],
@@ -33,7 +37,8 @@ function stranice(t) {
   ];
 }
 
-function trougloviSeDodiruju(t1, t2) {
+function trougloviSeDodiruju(t1, t2)
+{
   const stranicePrvog = stranice(t1);
   const straniceDrugog = stranice(t2);
   for (const s1 of stranicePrvog) {
@@ -44,14 +49,16 @@ function trougloviSeDodiruju(t1, t2) {
   return false;
 }
 
-function jedanDodirujeDrugi(novi, odigrani) {
+function jedanDodirujeDrugi(novi, odigrani)
+{
   for (const trougao of odigrani) {
     if (trougloviSeDodiruju(novi, trougao)) return true;
   }
   return false;
 }
 
-function tackaSlobodna(t, odigrani) {
+function tackaSlobodna(t, odigrani)
+{
   for (const trougao of odigrani) {
     for (const stranica of stranice(trougao)) {
       if (straniceSeDodiruju(t, t, stranica[0], stranica[1])) return false;
@@ -60,19 +67,21 @@ function tackaSlobodna(t, odigrani) {
   return true;
 }
 
-function slobodneTacke(redovi, kolone, odigrani) {
+function slobodneTacke(redovi, kolone, odigrani, izbacene = [])
+{
   let slobodne = [];
   for (let i = 0; i < redovi; i++) {
     for (let j = 0; j < kolone; j++) {
       let trenutna = { red: i, kolona: j };
-      if (tackaSlobodna(trenutna, odigrani)) slobodne.push(trenutna);
+      if (tackaSlobodna(trenutna, odigrani) && !jeIzbacena(trenutna, izbacene)) slobodne.push(trenutna);
     }
   }
   return slobodne;
 }
 
-function postojiPotez(redovi, kolone, odigrani) {
-  let slobodne = slobodneTacke(redovi, kolone, odigrani);
+function postojiPotez(redovi, kolone, odigrani, izbacene = [])
+{
+  let slobodne = slobodneTacke(redovi, kolone, odigrani, izbacene);
   for (let i = 0; i < slobodne.length; i++) {
     for (let j = i + 1; j < slobodne.length; j++) {
       for (let k = j + 1; k < slobodne.length; k++) {
@@ -90,9 +99,10 @@ function postojiPotez(redovi, kolone, odigrani) {
   return false;
 }
 
-function sviPotezi(redovi, kolone, odigrani){
+function sviPotezi(redovi, kolone, odigrani, izbacene = [])
+{
   let potezi = [];
-  let slobodne = slobodneTacke(redovi, kolone, odigrani);
+  let slobodne = slobodneTacke(redovi, kolone, odigrani, izbacene);
   for (let i = 0; i < slobodne.length; i++) {
     for (let j = i + 1; j < slobodne.length; j++) {
       for (let k = j + 1; k < slobodne.length; k++) {
@@ -108,4 +118,12 @@ function sviPotezi(redovi, kolone, odigrani){
     }
   }
   return potezi;
+}
+
+function jeIzbacena(t, izbacene)
+{
+  for (let tacka in izbacene) {
+    if (tacka.x === t.x && tacka.y === t.y) return true;
+  }
+  return false;
 }

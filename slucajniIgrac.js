@@ -1,7 +1,9 @@
 // preuzet kod sa GitHuba (user bryc) za generator pseudo-slucajnih brojeva
 // https://github.com/bryc/code/blob/master/jshash/PRNGs.md
-function splitmix32(a) {
-  return function () {
+function splitmix32(a)
+{
+  return function ()
+  {
     a |= 0;
     a = (a + 0x9e3779b9) | 0;
     var t = a ^ (a >>> 16);
@@ -13,12 +15,14 @@ function splitmix32(a) {
 }
 let slucajanBroj = splitmix32(1);
 
-function postaviSeed(seed) {
+function postaviSeed(seed)
+{
   slucajanBroj = splitmix32(seed);
 }
 
-function slucajniPotez(redovi, kolone, odigrani) {
-  let slobodne = slobodneTacke(redovi, kolone, odigrani);
+function slucajniPotez(redovi, kolone, odigrani, izbacene = [])
+{
+  let slobodne = slobodneTacke(redovi, kolone, odigrani, izbacene);
   if (slobodne.length < 3) return null;
   for (let i = 0; i < 10000; i++) {
     let a = slobodne[Math.floor(slucajanBroj() * slobodne.length)];
@@ -27,7 +31,7 @@ function slucajniPotez(redovi, kolone, odigrani) {
     if (!suKolinearne(a, b, c) && !jedanDodirujeDrugi({ a, b, c }, odigrani))
       return { a, b, c };
   }
-  let svi = sviPotezi(redovi, kolone, odigrani);
+  let svi = sviPotezi(redovi, kolone, odigrani, izbacene);
   if (svi.length === 0) return null;
   return svi[Math.floor(slucajanBroj() * svi.length)];
 }
