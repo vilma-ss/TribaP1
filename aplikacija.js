@@ -38,8 +38,7 @@ function nacrtajTacke(redovi, kolone)
   }
 }
 
-//crtanje tacaka na klik dugmeta za pocetak
-pocetak.addEventListener("click", function ()
+function ispravnaTabla()
 {
   const redovi = Number(brojRedova.value);
   const kolone = Number(brojKolona.value);
@@ -52,14 +51,24 @@ pocetak.addEventListener("click", function ()
     !Number.isInteger(kolone)
   ) {
     upozorenje.textContent = "Unosi nisu u dozvoljenom intervalu";
-    return;
+    return false;
   }
   upozorenje.textContent = "";
   brojRedovaTable = redovi;
   brojKolonaTable = kolone;
+  return true;
+}
+
+
+
+
+//crtanje tacaka na klik dugmeta za pocetak
+pocetak.addEventListener("click", function ()
+{
+  if (!ispravnaTabla()) return;
   vrstaIgrac2 = igrac2.value;
   postaviSeed(Number(poljeSeed.value));
-  nacrtajTacke(redovi, kolone);
+  nacrtajTacke(brojRedovaTable, brojKolonaTable);
   igraUToku = true;
   izabraneTacke = [];
   odigraniTrouglovi = [];

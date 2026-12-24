@@ -122,8 +122,8 @@ function sviPotezi(redovi, kolone, odigrani, izbacene = [])
 
 function jeIzbacena(t, izbacene)
 {
-  for (let tacka in izbacene) {
-    if (tacka.x === t.x && tacka.y === t.y) return true;
+  for (let tacka of izbacene) {
+    if (tacka.red === t.red && tacka.kolona === t.kolona) return true;
   }
   return false;
 }
