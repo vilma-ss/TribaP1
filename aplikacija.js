@@ -147,7 +147,7 @@ platno.addEventListener("click", function (e)
 
 function bojaIgraca(igrac)
 {
-  if (igracNaPotezu === 2) return boja2;
+  if (igrac === 2) return boja2;
   else return boja1;
 }
 
@@ -204,7 +204,7 @@ function obojiPotrosene(trouglovi)
 
 function odigrajPotez(a, b, c)
 {
-  nacrtajTrougao(a, b, c, bojaIgraca(igrac));
+  nacrtajTrougao(a, b, c, bojaIgraca(igracNaPotezu));
   odigraniTrouglovi.push({ a, b, c, igrac: igracNaPotezu });
   obojiPotrosene(odigraniTrouglovi);
   if (igracNaPotezu === 1) igracNaPotezu = 2;
@@ -232,11 +232,15 @@ posebna.addEventListener("click", function ()
   nacrtajTacke(brojRedovaTable, brojKolonaTable);
 })
 
-function prikaziPoteze(n) {
-  nacrtajTacke(redovi, kolone);
+function prikaziPoteze(n)
+{
+  nacrtajTacke(brojRedovaTable, brojKolonaTable);
   const dio = odigraniTrouglovi.slice(0, n);
-  for (trougao of dio){
-    nacrtajTrougao(trougao.a, trougao.b, trougao.c, bojaIgraca(igracNaPotezu));
-    
+  for (const trougao of dio) {
+    nacrtajTrougao(trougao.a, trougao.b, trougao.c, bojaIgraca(trougao.igrac));
   }
+  obojiPotrosene(dio);
 }
+console.log(prikaziPoteze(0));
+console.log(prikaziPoteze(1));
+console.log(prikaziPoteze(odigraniTrouglovi.length));
