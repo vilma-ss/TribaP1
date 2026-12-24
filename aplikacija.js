@@ -8,8 +8,8 @@ const naPotezu = document.getElementById("na-potezu");
 const igrac2 = document.getElementById("igrac2");
 const poljeSeed = document.getElementById("seed");
 const posebna = document.getElementById("posebna");
-const prehodni = document.getElementById("prethodni");
-const sljedeci = doc.getElementById("sljedeci");
+const prethodni = document.getElementById("prethodni");
+const sljedeci = document.getElementById("sljedeci");
 const pregled = document.getElementById("pregled");
 
 const razmak = 30;
@@ -78,7 +78,7 @@ function ispravnaTabla()
 //crtanje tacaka na klik dugmeta za pocetak
 pocetak.addEventListener("click", function ()
 {
-  pregled = "";
+  pregled.textContent = "";
   if (!ispravnaTabla()) return;
   uredjivanje = false;
   vrstaIgrac2 = igrac2.value;
@@ -105,7 +105,7 @@ platno.addEventListener("click", function (e)
     tackaRed < 0 ||
     tackaRed >= brojRedovaTable
   ) {
-    upozorenje.textContent = "Niste kliknuli na tacku";
+    upozorenje.textContent = "Niste kliknuli na tačku";
     return;
   }
   upozorenje.textContent = "";
@@ -131,7 +131,7 @@ platno.addEventListener("click", function (e)
     const b = izabraneTacke[1];
     const c = izabraneTacke[2];
     if (suKolinearne(a, b, c)) {
-      upozorenje.textContent = "Sve tri tacke su na istoj pravoj";
+      upozorenje.textContent = "Sve tri tačke su na istoj pravoj";
       izabraneTacke = [];
       return;
     } else if (jedanDodirujeDrugi({ a, b, c }, odigraniTrouglovi)) {
@@ -225,7 +225,7 @@ function odigrajPotez(a, b, c)
       pobjednik = 1;
       naPotezu.style.color = boja1;
     }
-    naPotezu.textContent = `Pobjednik je igrac ${pobjednik}`;
+    naPotezu.textContent = `Pobjednik je igrač ${pobjednik}`;
   }
 }
 
@@ -256,7 +256,7 @@ prethodni.addEventListener("click", function ()
   pregled.textContent = `Potez ${prikazanPotez} od ${odigraniTrouglovi.length}`
 })
 
-prethodni.addEventListener("click", function ()
+sljedeci.addEventListener("click", function ()
 {
   if (igraUToku || uredjivanje || prikazanPotez === odigraniTrouglovi.length) return;
   prikazanPotez++;
