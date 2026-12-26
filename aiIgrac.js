@@ -11,10 +11,10 @@ function minmax(redovi, kolone, odigrani, izbacene = [])
         const vrijednost = -minmax(redovi, kolone, odigrani, izbacene);
         odigrani.pop();
         if (vrijednost > najVrijednost) {
-            najbolja = najVrijednost;
+            najVrijednost = vrijednost;
         }
     }
-    return najbolja;
+    return najVrijednost;
 }
 
 function najboljiPotez(redovi, kolone, odigrani, izbacene = [])
@@ -32,5 +32,5 @@ function najboljiPotez(redovi, kolone, odigrani, izbacene = [])
             najPotez = potez;
         }
     }
-    return
+    return najPotez;
 }
