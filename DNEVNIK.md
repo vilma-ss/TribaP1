@@ -22,4 +22,12 @@ zavrsena pravilaIgre, osnovni princip igre gotov
 Rad na slucajnom igracu. fajl slucajniIgrac gdje je unesen splitmix32 algoritam i funkcija postaviSeed da bi se partije mogle ponoviti (potrebno kasnije). Izdvojena provjera slobodnih tacaka iz postojiPotez u zasebnu funkciju jer je potrebna na dva mjesta. Napravljen izbor poteza gdje racunar bira tri slobodne tacke do 10000 puta. Ako mu to ne uspije, onda nađe sve dozvoljene poteze i probere jedan. U aplikacija.js dodana funkcija odigrajPotez u koju je ubacen dio iz Event Listenera platna, a tu se ona samo poziva da se ne ponavlja kod. 
 Ubačen select element u index gdje korisnik bira da li igra protiv drugog korisnika ili kompjutera i polje za seed.
 Dobijeno je to da se uz iste poteze sa stranice korisnika tj igrača 1 mogu dobiti isti potezi protiv kompjutera.
-Rad na posebnim pločama, tj onoj koja traži izbacivanje tačaka po volji i igranje na takvoj ploči. Dodana funkcija jeIzbacena za provjeru tačaka, novi parametri u funkcijama za poteze (lista izbačenih tačaka, defaultno prazna pa se ništa ne mijenja za nomralne ploče). U indexu dodano dugme Posebna ploča i event listener na njega pomoću kojeg se mogu početi uklanjati tačke. Provjera ploče je nova funkcija ispravnaTabla jer se koristi dvaput. Ako su dimenzije ploče iste, izbačene tačke ostaju i za novu partiju, a ako nisu, lista izbačenih se prazni.
+Rad na posebnim pločama, tj onoj koja traži izbacivanje tačaka po volji i igranje na takvoj ploči. Dodana funkcija jeIzbacena za provjeru tačaka, novi parametri u funkcijama za poteze (lista izbačenih tačaka, defaultno prazna pa se ništa ne mijenja za normalne ploče). U indexu dodano dugme Posebna ploča i event listener na njega pomoću kojeg se mogu početi uklanjati tačke. Provjera ploče je nova funkcija ispravnaTabla jer se koristi dvaput. Ako su dimenzije ploče iste, izbačene tačke ostaju i za novu partiju, a ako nisu, lista izbačenih se prazni.
+
+24.12.2026.
+Dodane varijable za boje ako se boje budu mijenjale na nivou igrice. Funkcija bojaIgraca koja vraća boju trenutnog igrača. Funkcija prikaziPoteze koja služi za vraćanje kroz rundu i pregled poteza. dugmad u index fajlu za pregled runde, tj prethodni i sljedeći potez. Event Listeneri za njih. Dodat i izbor za prvog igrača, da on ne mora biti čovjek. Funkcija za vrstu igrača na potezu i za potez računara.
+
+25.12. Božić - pauza
+
+26.12.2026.
+Fajl za funkcije za AI igrača, ubačen u index, dodan minmax algoritam koji vraća najbolju vrijednost. Funkacija najboljiPotez koja vraća najbolji potez. Ubacivanje AI igrača u index i aplikacija fajlove.
