@@ -1,15 +1,14 @@
 let pregledano = 0;
 
-function minmax(redovi, kolone, odigrani, izbacene = [], alfa = -1, beta = 1)
+function minmax(potezi, alfa = -1, beta = 1)
 {
     pregledano++;
     let potezi = sviDozvoljeniPotezi(redovi, kolone, odigrani, izbacene);
     if (potezi.length === 0) return -1;
     let najVrijednost = -1;
     for (const potez of potezi) {
-        odigrani.push(potez);
-        const vrijednost = -minmax(redovi, kolone, odigrani, izbacene, -alfa, -beta);
-        odigrani.pop();
+        const ostali = potezi.filter(p => !trougloviSeDodiruju(p, potez));
+        const vrijednost = -minmax(ostali, -beta, -alfa);
         if (vrijednost > najVrijednost) {
             najVrijednost = vrijednost;
         }
@@ -26,9 +25,8 @@ function najboljiPotez(redovi, kolone, odigrani, izbacene = [])
     let najVrijednost = -Infinity;
     let najPotez = null;
     for (const potez of potezi) {
-        odigrani.push(potez);
-        const vrijednost = -minmax(redovi, kolone, odigrani, izbacene);
-        odigrani.pop();
+        const ostali = potezi.filter(p => !trougloviSeDodiruju(p, potez));
+        const vrijednost = -minmax(ostali);
         if (vrijednost > najVrijednost) {
             najVrijednost = vrijednost;
             najPotez = potez;
