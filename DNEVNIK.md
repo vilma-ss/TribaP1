@@ -30,4 +30,4 @@ Dodane varijable za boje ako se boje budu mijenjale na nivou igrice. Funkcija bo
 25.12. Božić - pauza
 
 26.12.2026.
-Fajl za funkcije za AI igrača, ubačen u index, dodan minmax algoritam koji vraća najbolju vrijednost. Funkacija najboljiPotez koja vraća najbolji potez. Ubacivanje AI igrača u index i aplikacija fajlove.
+Fajl za funkcije za AI igrača, ubačen u index, dodan minmax algoritam koji vraća najbolju vrijednost. Funkacija najboljiPotez koja vraća najbolji potez. Ubacivanje AI igrača u index i aplikacija fajlove. Dodano alfa i beta odsijecanje i ubrzan cijeli algoritam.
