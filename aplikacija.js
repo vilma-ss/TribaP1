@@ -278,11 +278,12 @@ function vrstaNaPotezu()
 function potezRacunara()
 {
   if (!igraUToku || vrstaNaPotezu() === "covjek") return;
+  let potez;
   if (vrstaNaPotezu() === "ai") {
-    const potez = najboljiPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke);
+    potez = najboljiPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke);
   }
   else {
-    const potez = slucajniPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke);
+    potez = slucajniPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke);
   }
   odigrajPotez(potez.a, potez.b, potez.c);
   timer = setTimeout(potezRacunara, 500);
