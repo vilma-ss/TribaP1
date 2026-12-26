@@ -205,7 +205,7 @@ function obojiPotrosene(trouglovi)
 {
   for (let i = 0; i < brojRedovaTable; i++) {
     for (let j = 0; j < brojKolonaTable; j++) {
-      if (!tackaSlobodna({ red: i, kolona: j }, trouglovi)) {
+      if (!tackaSlobodna({ red: i, kolona: j }, trouglovi) && !jeIzbacena({red: i, kolona: j}, izbaceneTacke)) {
         pojacajTacku(i, j);
       }
     }
