@@ -151,10 +151,7 @@ platno.addEventListener("click", function (e)
     }
     izabraneTacke = [];
     upozorenje.textContent = "";
-    if (igraUToku && igracNaPotezu === 2) {
-      const potez = slucajniPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke);
-      odigrajPotez(potez.a, potez.b, potez.c);
-    }
+
   }
 });
 

@@ -99,7 +99,7 @@ function postojiPotez(redovi, kolone, odigrani, izbacene = [])
   return false;
 }
 
-function sviPotezi(redovi, kolone, odigrani, izbacene = [])
+function sviDozvoljeniPotezi(redovi, kolone, odigrani, izbacene = [])
 {
   let potezi = [];
   let slobodne = slobodneTacke(redovi, kolone, odigrani, izbacene);

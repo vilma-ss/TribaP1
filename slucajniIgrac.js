@@ -31,7 +31,7 @@ function slucajniPotez(redovi, kolone, odigrani, izbacene = [])
     if (!suKolinearne(a, b, c) && !jedanDodirujeDrugi({ a, b, c }, odigrani))
       return { a, b, c };
   }
-  let svi = sviPotezi(redovi, kolone, odigrani, izbacene);
+  let svi = sviDozvoljeniPotezi(redovi, kolone, odigrani, izbacene);
   if (svi.length === 0) return null;
   return svi[Math.floor(slucajanBroj() * svi.length)];
 }
