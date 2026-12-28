@@ -31,3 +31,6 @@ Dodane varijable za boje ako se boje budu mijenjale na nivou igrice. Funkcija bo
 
 26.12.2026.
 Fajl za funkcije za AI igrača, ubačen u index, dodan minmax algoritam koji vraća najbolju vrijednost. Funkacija najboljiPotez koja vraća najbolji potez. Ubacivanje AI igrača u index i aplikacija fajlove. Dodano alfa i beta odsijecanje i ubrzan cijeli algoritam.
+
+28.12.2026.
+Dodatak funkcija za dodir dva trokuta, da se izračuna samo jednom i pamti, pa čita po potrebi. Zamjena maksimuma tačaka i poteza s varijablama da ih mogu mijenjati za provjeru koji je prikladan broj.
