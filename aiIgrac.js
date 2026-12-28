@@ -1,7 +1,7 @@
 let pregledano = 0;
 let dodir = [];
 const maxTacaka = 60;
-const maxPoteza = 60;
+const maxPoteza = 100;
 const dubina = 4;
 
 function minmax(potezi, dubina, alfa = -1, beta = 1)
@@ -37,7 +37,7 @@ function najboljiPotez(redovi, kolone, odigrani, izbacene = [])
     let najVrijednost = -Infinity;
     let najPotez = null;
     for (const potez of brojevi) {
-        const ostali = potezi.filter(p => !dodir[potez][p]);
+        const ostali = brojevi.filter(p => !dodir[potez][p]);
         const vrijednost = -minmax(ostali, 4);
         if (vrijednost > najVrijednost) {
             najVrijednost = vrijednost;
@@ -49,10 +49,13 @@ function najboljiPotez(redovi, kolone, odigrani, izbacene = [])
 }
 
 function tabelaDodira(svi) {
+    let tabela = [];
     for (let i = 0; i < svi.length; i++) {
-        for (let j=i+1; j < svi.length; j++) {
-            dodir.push(trougloviSeDodiruju(svi[i], svi[j]));
+        let red = [];
+        for (let j=0; j < svi.length; j++) {
+            red.push(trougloviSeDodiruju(svi[i], svi[j]));
         }
+        tabela.push(red);
     }
-    return dodir;
+    return tabela;
 }
