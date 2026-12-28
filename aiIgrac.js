@@ -1,14 +1,13 @@
 let pregledano = 0;
 let dodir = [];
-const maxTacaka = 60;
-const maxPoteza = 100;
-const dubina = 4;
-
+const maxTacaka = 200;
+const maxPoteza = 300;
+const maxPozicija = 100000;
 function minmax(potezi, dubina, alfa = -1, beta = 1)
 {
     pregledano++;
     if (potezi.length === 0) return -1;
-    if (dubina === 0) return 0;
+    if (dubina === 0 || pregledano > maxPozicija) return 0;
     let najVrijednost = -1;
     for (const potez of potezi) {
         const ostali = potezi.filter(p => !dodir[potez][p]);
@@ -33,26 +32,30 @@ function najboljiPotez(redovi, kolone, odigrani, izbacene = [])
         return slucajniPotez(redovi, kolone, odigrani, izbacene);
     }
     dodir = tabelaDodira(potezi);
-    const brojevi = potezi.map((p,i) => i);
-    let najVrijednost = -Infinity;
-    let najPotez = null;
-    for (const potez of brojevi) {
-        const ostali = brojevi.filter(p => !dodir[potez][p]);
-        const vrijednost = -minmax(ostali, 4);
-        if (vrijednost > najVrijednost) {
-            najVrijednost = vrijednost;
-            najPotez = potezi[potez];
+    const brojevi = potezi.map((p, i) => i);
+    pregledano = 0;
+    let kandidati = brojevi;
+    for (let dubina = 0; pregledano < maxPozicija; dubina++) {
+        let nepoznati = [];
+        for (const potez of kandidati) {
+            const ostali = brojevi.filter(p => !dodir[potez][p]);
+            const vrijednost = -minmax(ostali, dubina);
+            if (vrijednost === 1) return potezi[potez];
+            if (vrijednost === 0) nepoznati.push(nepoznati);
         }
-        if (najVrijednost === 1) break;
+        if (nepoznati.length === 0) return potezi[kandidati][0];
+        kandidati = nepoznati;
+
     }
-    return najPotez;
+    return potezi[kandidati[0]];
 }
 
-function tabelaDodira(svi) {
+function tabelaDodira(svi)
+{
     let tabela = [];
     for (let i = 0; i < svi.length; i++) {
         let red = [];
-        for (let j=0; j < svi.length; j++) {
+        for (let j = 0; j < svi.length; j++) {
             red.push(trougloviSeDodiruju(svi[i], svi[j]));
         }
         tabela.push(red);
