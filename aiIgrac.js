@@ -43,11 +43,11 @@ function najboljiPotez(redovi, kolone, odigrani, izbacene = [])
             if (vrijednost === 1) return potezi[potez];
             if (vrijednost === 0) nepoznati.push(potez);
         }
-        if (nepoznati.length === 0) return potezi[kandidati[0]];
+        if (nepoznati.length === 0) return potezi[sNajvisePoteza(kandidati, brojevi)];
         kandidati = nepoznati;
 
     }
-    return potezi[kandidati[0]];
+    return potezi[sNajvisePoteza(kandidati, brojevi)];
 }
 
 function tabelaDodira(svi)
@@ -79,4 +79,18 @@ function indeksi(potezi)
         lista.push(i);
     }
     return lista;
+}
+
+function sNajvisePoteza(kandidati, brojevi)
+{
+    let najbolji = kandidati[0];
+    let najvise = -1;
+    for (const potez of kandidati) {
+        koliko = preostaliPotezi(brojevi, potez).length;
+        if (koliko > najvise) {
+            najvise = koliko;
+            najbolji = potez;
+        }
+    }
+    return najbolji;
 }
