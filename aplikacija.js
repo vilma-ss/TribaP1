@@ -40,11 +40,16 @@ function nacrtajTacke(redovi, kolone)
   for (let i = 0; i < redovi; i++) {
     let x = rub;
     for (let j = 0; j < kolone; j++) {
-      ctx.fillStyle = "#d9bda6";
-      if (jeIzbacena({ red: i, kolona: j }, izbaceneTacke)) ctx.fillStyle = "#f0e8e2";
       ctx.beginPath();
       ctx.arc(x, y, 5, 0, Math.PI * 2);
-      ctx.fill();
+      if (jeIzbacena({ red: i, kolona: j }, izbaceneTacke)) {
+        ctx.strokeStyle = "#6b76a8";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = "#a9b4e0";
+        ctx.fill();
+      }
       x += razmak;
     }
     y += razmak;
@@ -75,9 +80,6 @@ function ispravnaTabla()
   return true;
 }
 
-
-
-
 //crtanje tacaka na klik dugmeta za početak
 pocetak.addEventListener("click", function ()
 {
@@ -96,6 +98,8 @@ pocetak.addEventListener("click", function ()
   ispisiIgraca();
   if (!postojiPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke)) {
     igraUToku = false;
+    naPotezu.textContent = "";
+    upozorenje.textContent = "Na ovoj ploči nema nijednog poteza";
     return;
   }
   timer = setTimeout(potezRacunara, 500);
@@ -226,7 +230,6 @@ function odigrajPotez(a, b, c)
   ispisiIgraca();
   if (!postojiPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke)) {
     igraUToku = false;
-    upozorenje.textContent = "Na ovoj ploči nema nijednog poteza";
     prikazanPotez = odigraniTrouglovi.length;
     if (igracNaPotezu === 1) {
       pobjednik = 2;

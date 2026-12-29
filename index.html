@@ -1,60 +1,155 @@
 <!DOCTYPE html>
 <html lang="bs">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Igra Triba</title>
-    <script src="pravilaIgre.js" defer></script>
-    <script src="slucajniIgrac.js" defer></script>
-    <script src="aiIgrac.js" defer></script>
-    <script src="aplikacija.js" defer></script>
-    <link rel="stylesheet" href="style.css">
+    
+<meta charset="UTF-8">
+    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+<title>Igra Triba</title>
+    
+<script src="pravilaIgre.js" defer></script>
+    
+<script src="slucajniIgrac.js" defer></script>
+    
+<script src="aiIgrac.js" defer></script>
+    
+<script src="aplikacija.js" defer></script>
+    
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <h1>Igra Triba</h1>
-    <canvas id="platno" width="500" height="500"></canvas>
-
-    <label for="redovi">Broj redova</label>
-    <input type="number" id="redovi" min="2" max="20" value="8" required>
-
-    <label for="kolone">Broj kolona</label>
-    <input type="number" id="kolone" min="2" max="20" value="10" required>
-
-    <label for="igrac1">Igrač 1</label>
-    <select id="igrac1">
-        <option value="covjek">Čovjek</option>
-        <option value="slucajni">Slučajni igrač</option>
-        <option value="ai">AI Igrač</option>
-    </select>
-
-    <label for="igrac2">Igrač 2</label>
-    <select id="igrac2">
-        <option value="covjek">Čovjek</option>
-        <option value="slucajni">Slučajni igrač</option>
-        <option value="ai">AI Igrač</option>
-
-    </select>
-
-    <label for="seed">Početna vrijednost nasumičnog igrača</label>
-    <input type="number" id="seed" value="1"> 
-
-    <button type="button" id="posebna">Posebna ploča</button>
-
-    <button type="button" id="pocetak">Započni igru</button>
-
-    <p id="na-potezu"></p>
-
-    <a href="eksperimenti.html">Eksperimenti</a>
-
-    <p>Pregled poteza</p>
-    <button type="button"  id="prethodni">Prethodni</button>
-    <button type="button" id="sljedeci">Sljedeći</button>
-    <p id="pregled"></p>
-
-
-    <p id="upozorenje"></p>
+    
+<header>
+        
+<span class="logo">Triba</span>
+        
+<a href="eksperimenti.html">Eksperimenti</a>
+    
+</header>
+    
+<main id="igra">
+        
+<!-- lijevo: naslov, postavke i pregled poteza -->
+        
+<section class="postavke">
+            
+<h1>Spoji tri tačke. Uzmi zadnji potez.</h1>
+            
+<p class="opis">Trouglovi se ne smiju dodirivati. Ko više nema potez, gubi.</p>
+            
+<div class="polja">
+                
+<div>
+                    
+<label for="igrac1">Prvi igrač</label>
+                    
+<select id="igrac1">
+                        
+<option value="covjek">Čovjek</option>
+                        
+<option value="slucajni">Slučajni igrač</option>
+                        
+<option value="ai">AI igrač</option>
+                    
+</select>
+                
+</div>
+                
+<div>
+                    
+<label for="igrac2">Drugi igrač</label>
+                    
+<select id="igrac2">
+                        
+<option value="covjek">Čovjek</option>
+                        
+<option value="slucajni">Slučajni igrač</option>
+                        
+<option value="ai">AI igrač</option>
+                    
+</select>
+                
+</div>
+            
+</div>
+            
+<div class="polja">
+                
+<div>
+                    
+<label for="redovi">Redovi</label>
+                    
+<input type="number" id="redovi" min="2" max="20" value="8" required>
+                
+</div>
+                
+<div>
+                    
+<label for="kolone">Kolone</label>
+                    
+<input type="number" id="kolone" min="2" max="20" value="10" required>
+                
+</div>
+                
+<div>
+                    
+<label for="seed">Seed</label>
+                    
+<input type="number" id="seed" value="1">
+                
+</div>
+            
+</div>
+            
+<div class="dugmad">
+                
+<button type="button" id="pocetak" class="glavno">Započni igru</button>
+                
+<button type="button" id="posebna">Posebna ploča</button>
+            
+</div>
+            
+<p id="upozorenje"></p>
+            
+<div class="pregled">
+                
+<h2>Pregled poteza</h2>
+                
+<div class="dugmad">
+                    
+<button type="button" id="prvi-potez">Prvi</button>
+                    
+<button type="button" id="prethodni">Prethodni</button>
+                    
+<button type="button" id="sljedeci">Sljedeći</button>
+                
+</div>
+                
+<p id="pregled"></p>
+            
+</div>
+        
+</section>
+        
+<!-- desno: tabla -->
+        
+<section class="tabla">
+            
+<div class="vrh">
+                
+<span class="znak prvi">Igrač 1</span>
+                
+<p id="na-potezu"></p>
+                
+<span class="znak drugi">Igrač 2</span>
+            
+</div>
+            
+<canvas id="platno" width="500" height="500"></canvas>
+        
+</section>
+    
+</main>
 </body>
-
 </html>
