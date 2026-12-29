@@ -2,7 +2,7 @@
 // https://github.com/bryc/code/blob/master/jshash/PRNGs.md
 function splitmix32(a)
 {
-  return function ()
+  function sljBroj()
   {
     a |= 0;
     a = (a + 0x9e3779b9) | 0;
@@ -11,7 +11,8 @@ function splitmix32(a)
     t = t ^ (t >>> 15);
     t = Math.imul(t, 0x735a2d97);
     return ((t = t ^ (t >>> 15)) >>> 0) / 4294967296;
-  };
+  }
+  return sljBroj;
 }
 let slucajanBroj = splitmix32(1);
 

@@ -119,7 +119,7 @@ platno.addEventListener("click", function (e)
   if (uredjivanje) {
     const t = { red: tackaRed, kolona: tackaKolona };
     if (jeIzbacena(t, izbaceneTacke)) {
-      izbaceneTacke = izbaceneTacke.filter((x) => x.red !== t.red || x.kolona !== t.kolona);
+      izbaceneTacke = vratiTacku(t);
     }
     else izbaceneTacke.push(t);
     nacrtajTacke(brojRedovaTable, brojKolonaTable);
@@ -205,7 +205,7 @@ function obojiPotrosene(trouglovi)
 {
   for (let i = 0; i < brojRedovaTable; i++) {
     for (let j = 0; j < brojKolonaTable; j++) {
-      if (!tackaSlobodna({ red: i, kolona: j }, trouglovi) && !jeIzbacena({red: i, kolona: j}, izbaceneTacke)) {
+      if (!tackaSlobodna({ red: i, kolona: j }, trouglovi) && !jeIzbacena({ red: i, kolona: j }, izbaceneTacke)) {
         pojacajTacku(i, j);
       }
     }
@@ -289,3 +289,13 @@ function potezRacunara()
   timer = setTimeout(potezRacunara, 500);
 }
 
+izbaceneTacke = izbaceneTacke.filter((x) => x.red !== t.red || x.kolona !== t.kolona);
+
+function vratiTacku(t)
+{
+  let lista = [];
+  for (const tacka of izbaceneTacke) {
+    if (tacka != t) lista.push(tacka);
+  }
+  return lista;
+}

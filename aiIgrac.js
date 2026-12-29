@@ -10,7 +10,7 @@ function minmax(potezi, dubina, alfa = -1, beta = 1)
     if (dubina === 0 || pregledano > maxPozicija) return 0;
     let najVrijednost = -1;
     for (const potez of potezi) {
-        const ostali = potezi.filter(p => !dodir[potez][p]);
+        const ostali = preostaliPotezi(potezi, potez);
         const vrijednost = -minmax(ostali, dubina - 1, -beta, -alfa);
         if (vrijednost > najVrijednost) {
             najVrijednost = vrijednost;
@@ -32,18 +32,17 @@ function najboljiPotez(redovi, kolone, odigrani, izbacene = [])
         return slucajniPotez(redovi, kolone, odigrani, izbacene);
     }
     dodir = tabelaDodira(potezi);
-    const brojevi = potezi.map((p, i) => i);
+    const brojevi = indeksi(potezi);
     pregledano = 0;
-    let kandidati = brojevi;
     for (let dubina = 0; pregledano < maxPozicija; dubina++) {
         let nepoznati = [];
         for (const potez of kandidati) {
-            const ostali = brojevi.filter(p => !dodir[potez][p]);
+            const ostali = preostaliPotezi(brojevi, potez);
             const vrijednost = -minmax(ostali, dubina);
             if (vrijednost === 1) return potezi[potez];
-            if (vrijednost === 0) nepoznati.push(nepoznati);
+            if (vrijednost === 0) nepoznati.push(potez);
         }
-        if (nepoznati.length === 0) return potezi[kandidati][0];
+        if (nepoznati.length === 0) return potezi[kandidati[0]];
         kandidati = nepoznati;
 
     }
@@ -61,4 +60,22 @@ function tabelaDodira(svi)
         tabela.push(red);
     }
     return tabela;
+}
+
+function preostaliPotezi(potezi, potez)
+{
+    let lista = [];
+    for (const p in potezi) {
+        if (!dodir[potez][p]) lista.push(p);
+    }
+    return lista;
+}
+
+function indeksi(potezi)
+{
+    let lista = 0;
+    for (let i = 0; i < potezi.length; i++) {
+        lista.push(i);
+    }
+    return lista;
 }
