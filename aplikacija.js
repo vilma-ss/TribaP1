@@ -289,13 +289,11 @@ function potezRacunara()
   timer = setTimeout(potezRacunara, 500);
 }
 
-izbaceneTacke = izbaceneTacke.filter((x) => x.red !== t.red || x.kolona !== t.kolona);
-
 function vratiTacku(t)
 {
   let lista = [];
   for (const tacka of izbaceneTacke) {
-    if (tacka != t) lista.push(tacka);
+    if (tacka.red != t.red || tacka.kolona != t.kolona) lista.push(tacka);
   }
   return lista;
 }

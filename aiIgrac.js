@@ -34,6 +34,7 @@ function najboljiPotez(redovi, kolone, odigrani, izbacene = [])
     dodir = tabelaDodira(potezi);
     const brojevi = indeksi(potezi);
     pregledano = 0;
+    let kandidati = brojevi;
     for (let dubina = 0; pregledano < maxPozicija; dubina++) {
         let nepoznati = [];
         for (const potez of kandidati) {
@@ -65,7 +66,7 @@ function tabelaDodira(svi)
 function preostaliPotezi(potezi, potez)
 {
     let lista = [];
-    for (const p in potezi) {
+    for (const p of potezi) {
         if (!dodir[potez][p]) lista.push(p);
     }
     return lista;
@@ -73,7 +74,7 @@ function preostaliPotezi(potezi, potez)
 
 function indeksi(potezi)
 {
-    let lista = 0;
+    let lista = [];
     for (let i = 0; i < potezi.length; i++) {
         lista.push(i);
     }
