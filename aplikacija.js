@@ -226,6 +226,7 @@ function odigrajPotez(a, b, c)
   ispisiIgraca();
   if (!postojiPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke)) {
     igraUToku = false;
+    upozorenje.textContent = "Na ovoj ploči nema nijednog poteza";
     prikazanPotez = odigraniTrouglovi.length;
     if (igracNaPotezu === 1) {
       pobjednik = 2;

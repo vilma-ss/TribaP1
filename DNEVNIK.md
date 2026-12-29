@@ -34,3 +34,5 @@ Fajl za funkcije za AI igrača, ubačen u index, dodan minmax algoritam koji vra
 
 28.12.2026.
 Dodatak funkcija za dodir dva trokuta, da se izračuna samo jednom i pamti, pa čita po potrebi. Zamjena maksimuma tačaka i poteza s varijablama da ih mogu mijenjati za provjeru koji je prikladan broj.
+
+29.12.2026.

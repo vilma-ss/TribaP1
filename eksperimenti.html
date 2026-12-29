@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksperimenti</title>
+    <style rel="stylesheet" href="style.css"></style>
+    <script src="pravilaIgre.js"></script>
+    <script src="slucajniIgrac.js" defer></script>
+    <script src="aiIgrac.js" defer></script>
+    <script src="eksperimenti.js" defer></script>
+</head>
+<body>
+    <label for="redovi">Broj redova</label>
+    <input id="redovi" type="number" min="2" max="20" required>
+
+    <label for="kolone">Broj kolona</label>
+    <input id="kolone" type="number" min="2" max="20" required>
+
+    <label for="broj-partija">Broj partija (za ovaj prozor)</label>
+    <input id="broj-partija" type="number" min="1" max="1000" required>
+
+    <label for="seed">Seed</label>
+    <input type="number" id="seed" required>
+
+    <button id="pokretanje">Pokreni</button>
+    <p id="napredak"></p>
+    <table>
+        <tr><th>AI je</th><th>Pobjede</th><th>Partije</th></tr>
+        <tr><td>prvi</td><td id="pobjede-prvi"></td><td id="partije-prvi"></td></tr>
+        <tr><td>drugi</td><td id="pobjede-drugi"></td><td id="partije-drugi"></td></tr>
+    </table>
+<p id="porazi"></p>    
+</body>
+</html>

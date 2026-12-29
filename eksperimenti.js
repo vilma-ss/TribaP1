@@ -1,0 +1,80 @@
+
+let redovi, kolone, seed, posljednjiSeed;
+let pobjedeAI = [0, 0, 0]; //prvi preskace nulti indeks, AI prvi/drugi igrač
+let brOdigranih = [0, 0, 0]; //da se podijele ne prozore
+let poraziAI = [];
+const pokreni = document.getElementById("pokretanje");
+const unosRedova = document.getElementById("redovi");
+const unosKolona = document.getElementById("kolone");
+const brPartija = document.getElementById("broj-partija");
+const unosSeed = document.getElementById("seed");
+const napredak = document.getElementById("napredak");
+const prviPobjede = document.getElementById("pobjede-prvi");
+const drugiPobjede = document.getElementById("pobjede-drugi");
+const partijePrvi = document.getElementById("partije-prvi");
+const partijeDrugi = document.getElementById("partije-drugi");
+const porazi = document.getElementById("porazi");
+
+function odigrajPartiju(redovi, kolone, redniBrAI, seed)
+{
+    postaviSeed(seed);
+    let potez;
+    let odigrani = [];
+    let naPotezu = 1;
+    let drugi;
+    while (true) {
+        if (naPotezu === redniBrAI) {
+            potez = najboljiPotez(redovi, kolone, odigrani);
+        }
+        else {
+            potez = slucajniPotez(redovi, kolone, odigrani);
+        }
+        if (naPotezu === 2) drugi = 1;
+        else drugi = 2;
+        if (potez === null) return drugi;
+        odigrani.push(potez);
+        naPotezu = drugi;
+    }
+}
+
+pokreni.addEventListener("click", function ()
+{
+    prviPobjede.textContent = "";
+    drugiPobjede.textContent = "";
+    partijePrvi.textContent = "";
+    partijeDrugi.textContent = "";
+    porazi.textContent = "";
+    seed = Number(unosSeed.value);
+    redovi = Number(unosRedova.value);
+    kolone = Number(unosKolona.value);
+    pobjedeAI = [0, 0, 0]; //prvi preskace nulti indeks, AI prvi/drugi igrač
+    brOdigranih = [0, 0, 0]; //da se podijele ne prozore
+    poraziAI = [];
+    posljednjiSeed = seed + Number(brPartija.value) - 1;
+    setTimeout(odigrajSljedecu, 0);
+})
+
+function odigrajSljedecu()
+{
+    let redniBrAI;
+    if (seed % 2 === 1) redniBrAI = 1;
+    else redniBrAI = 2;
+    const pobjednik = odigrajPartiju(redovi, kolone, redniBrAI, seed);
+    brOdigranih[redniBrAI]++;
+    if (pobjednik === redniBrAI) pobjedeAI[redniBrAI]++;
+    else poraziAI.push(seed);
+    napredak.textContent = "Seed " + seed + " od " + posljednjiSeed;
+    seed++;
+    if (seed <= posljednjiSeed) setTimeout(odigrajSljedecu, 0);
+    else ispisiRezultat();
+
+}
+
+function ispisiRezultat()
+{
+    prviPobjede.textContent = pobjedeAI[1];
+    drugiPobjede.textContent = pobjedeAI[2];
+    partijePrvi.textContent = brOdigranih[1];
+    partijeDrugi.textContent = brOdigranih[2];
+    porazi.textContent = "Porazi (" + poraziAI.length + "):" + poraziAI.join(", ");
+}
