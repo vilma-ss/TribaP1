@@ -94,6 +94,10 @@ pocetak.addEventListener("click", function ()
   odigraniTrouglovi = [];
   igracNaPotezu = 1;
   ispisiIgraca();
+  if (!postojiPotez(brojRedovaTable, brojKolonaTable, odigraniTrouglovi, izbaceneTacke)) {
+    igraUToku = false;
+    return;
+  }
   timer = setTimeout(potezRacunara, 500);
 });
 
@@ -236,6 +240,7 @@ function odigrajPotez(a, b, c)
 
 posebna.addEventListener("click", function ()
 {
+  naPotezu.textContent = "";
   if (!ispravnaTabla()) return;
   izbaceneTacke = [];
   uredjivanje = true;

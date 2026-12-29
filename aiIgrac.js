@@ -1,7 +1,7 @@
 let pregledano = 0;
 let dodir = [];
 const maxTacaka = 200;
-const maxPoteza = 300;
+const maxPoteza = 600;
 const maxPozicija = 100000;
 function minmax(potezi, dubina, alfa = -1, beta = 1)
 {
@@ -86,7 +86,7 @@ function sNajvisePoteza(kandidati, brojevi)
     let najbolji = kandidati[0];
     let najvise = -1;
     for (const potez of kandidati) {
-        koliko = preostaliPotezi(brojevi, potez).length;
+        const koliko = preostaliPotezi(brojevi, potez).length;
         if (koliko > najvise) {
             najvise = koliko;
             najbolji = potez;
