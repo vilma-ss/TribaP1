@@ -86,3 +86,33 @@ function ispisiRezultat()
     porazi.textContent += ". Najduži potez: " + Math.round(najduziPotez) + " ms";
     pokreni.disabled = false;
 }
+
+function minmaxBezOdsijecanja(potezi)
+{
+    pregledano++;
+    if (potezi.length === 0) return -1;
+    let najVrijednost = -1;
+    for (const potez of potezi) {
+        const ostali = preostaliPotezi(potezi, potez);
+        const vrijednost = -minmaxBezOdsijecanja(ostali);
+        if (vrijednost > najVrijednost) {
+            najVrijednost = vrijednost;
+        }
+    }
+    return najVrijednost;
+}
+
+function usporediPozicije(redovi, kolone)
+{
+    const svi = sviDozvoljeniPotezi(redovi, kolone, []);
+    dodir = tabelaDodira(svi);
+    const brojevi = indeksi(svi);
+    pregledano = 0;
+    const rezultatSa = minmax(brojevi, 100);
+    const pozicijaSa = pregledano;
+
+    pregledano = 0;
+    const rezultatBez = minmaxBezOdsijecanja(brojevi);
+    pozicijaBez = pregledano;
+    console.log(`${redovi} x ${kolone}, sa: ${rezultatSa}, ${pozicijaSa}, bez: ${rezultatBez}, ${pozicijaBez}`);
+}
