@@ -101,7 +101,6 @@ function minmaxBezOdsijecanja(potezi)
     }
     return najVrijednost;
 }
-
 function usporediPozicije(redovi, kolone)
 {
     const svi = sviDozvoljeniPotezi(redovi, kolone, []);
@@ -113,6 +112,6 @@ function usporediPozicije(redovi, kolone)
 
     pregledano = 0;
     const rezultatBez = minmaxBezOdsijecanja(brojevi);
-    pozicijaBez = pregledano;
+    const pozicijaBez = pregledano;
     console.log(`${redovi} x ${kolone}, sa: ${rezultatSa}, ${pozicijaSa}, bez: ${rezultatBez}, ${pozicijaBez}`);
 }
