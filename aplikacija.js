@@ -9,6 +9,7 @@ const igrac1 = document.getElementById("igrac1");
 const igrac2 = document.getElementById("igrac2");
 const poljeSeed = document.getElementById("seed");
 const posebna = document.getElementById("posebna");
+const prviPotez = document.getElementById("prvi-potez");
 const prethodni = document.getElementById("prethodni");
 const sljedeci = document.getElementById("sljedeci");
 const pregled = document.getElementById("pregled");
@@ -261,6 +262,13 @@ function prikaziPoteze(n)
   }
   obojiPotrosene(dio);
 }
+
+prviPotez.addEventListener("click", function(){
+  if (igraUToku || uredjivanje || odigraniTrouglovi.length === 0) return;
+  prikazanPotez = 1;
+  prikaziPoteze(prikazanPotez);
+  pregled.textContent = `Potez ${prikazanPotez} od ${odigraniTrouglovi.length}`;
+})
 
 prethodni.addEventListener("click", function ()
 {
