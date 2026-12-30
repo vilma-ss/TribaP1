@@ -23,7 +23,7 @@
     <main>
         <!-- lijevo: postavke -->
         <section class="postavke">
-            <h1>Eksperimenti</h1>
+            <h1>Analiza poraza</h1>
             <p class="opis">AI protiv slučajnog igrača. Kad je seed neparan, AI igra prvi, a kad je paran, drugi.</p>
             <div class="polja">
                 <div>
@@ -44,6 +44,14 @@
             <div class="dugmad">
                 <button type="button" id="pokretanje" class="glavno">Pokreni</button>
             </div>
+            <ul class="legenda">
+                <li><b>S</b> slučajan potez, previše mogućnosti za pretragu</li>
+                <li><b>?</b> pretraga ne zna ko pobjeđuje</li>
+                <li><b>P</b> siguran put do pobjede</li>
+                <li><b>G</b> svi potezi gube ako protivnik igra savršeno</li>
+                <li><b>0</b> nema više poteza, AI je izgubio</li>
+            </ul>
+            <p class="opis">Broj uz oznaku je broj mogućih poteza, npr. G 10.</p>
         </section>
         <!-- desno: rezultat -->
         <section class="tabla rezultat">

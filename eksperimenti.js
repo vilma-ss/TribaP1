@@ -15,6 +15,8 @@ const drugiPobjede = document.getElementById("pobjede-drugi");
 const partijePrvi = document.getElementById("partije-prvi");
 const partijeDrugi = document.getElementById("partije-drugi");
 const porazi = document.getElementById("porazi");
+const postotakPrvi = document.getElementById("postotak-prvi");
+const postotakDrugi = document.getElementById("postotak-drugi");
 
 function odigrajPartiju(redovi, kolone, redniBrAI, seed)
 {
@@ -43,6 +45,8 @@ function odigrajPartiju(redovi, kolone, redniBrAI, seed)
 
 pokreni.addEventListener("click", function ()
 {
+    postotakPrvi.textContent = "";
+    postotakDrugi.textContent = "";
     najduziPotez = 0;
     pokreni.disabled = true;
     prviPobjede.textContent = "";
@@ -82,6 +86,8 @@ function ispisiRezultat()
     drugiPobjede.textContent = pobjedeAI[2];
     partijePrvi.textContent = brOdigranih[1];
     partijeDrugi.textContent = brOdigranih[2];
+    postotakPrvi.textContent = postotak(pobjedeAI[1], brOdigranih[1]);
+    postotakDrugi.textContent = postotak(pobjedeAI[2], brOdigranih[2]);
     porazi.textContent = "Porazi (" + poraziAI.length + "): " + poraziAI.join(", ");
     porazi.textContent += ". Najduži potez: " + Math.round(najduziPotez) + " ms";
     pokreni.disabled = false;
@@ -114,4 +120,10 @@ function usporediPozicije(redovi, kolone)
     const rezultatBez = minmaxBezOdsijecanja(brojevi);
     const pozicijaBez = pregledano;
     console.log(`${redovi} x ${kolone}, sa: ${rezultatSa}, ${pozicijaSa}, bez: ${rezultatBez}, ${pozicijaBez}`);
+}
+
+function postotak(pobjede, partije)
+{
+    if (partije === 0) return "";
+    return (100 * pobjede / partije).toFixed(1) + " %";
 }
