@@ -278,3 +278,8 @@ button:disabled {
   opacity: 0.4;
   cursor: default;
 }
+
+#ispis {
+    max-height: 400px;
+    overflow-y: auto;
+}
