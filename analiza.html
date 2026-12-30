@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analiza AI igrača</title>
+    <script src="pravilaIgre.js" defer></script>
+    <script src="slucajniIgrac.js" defer></script>
+    <script src="aiIgrac.js" defer></script>
+    <script src="analiza.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <span class="logo">Triba</span>
+        <nav>
+            <a href="index.html">Igra</a>
+            <a href="eksperimenti.html">Eksperimenti</a>
+        </nav>
+    </header>
+    <main>
+        <!-- lijevo: postavke -->
+        <section class="postavke">
+            <h1>Eksperimenti</h1>
+            <p class="opis">AI protiv slučajnog igrača. Kad je seed neparan, AI igra prvi, a kad je paran, drugi.</p>
+            <div class="polja">
+                <div>
+                    <label for="redovi">Broj redova</label>
+                    <input id="redovi" type="number" min="2" max="20" required>
+                </div>
+                <div>
+                    <label for="kolone">Broj kolona</label>
+                    <input id="kolone" type="number" min="2" max="20" required>
+                </div>
+            </div>
+            <div class="polja">
+                <div>
+                    <label for="seedovi">Seedovi za analizu</label>
+                    <input id="seedovi" type="text" required>
+                </div>
+            </div>
+            <div class="dugmad">
+                <button type="button" id="pokretanje" class="glavno">Pokreni</button>
+            </div>
+        </section>
+        <!-- desno: rezultat -->
+        <section class="tabla rezultat">
+            <h2>Rezultat</h2>
+            <p id="napredak"></p>
+            <div id="ispis"></div>
+        </section>
+    </main>
+</body>
+
+</html>
