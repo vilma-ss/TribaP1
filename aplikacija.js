@@ -13,8 +13,9 @@ const prviPotez = document.getElementById("prvi-potez");
 const prethodni = document.getElementById("prethodni");
 const sljedeci = document.getElementById("sljedeci");
 const pregled = document.getElementById("pregled");
+const igra = document.getElementById("igra");
 
-const razmak = 30;
+let razmak = 30;
 const rub = 40;
 let brojRedovaTable = 0;
 let brojKolonaTable = 0;
@@ -27,14 +28,16 @@ let vrstaIgrac1 = "covjek";
 let vrstaIgrac2 = "covjek";
 let izbaceneTacke = [];
 let uredjivanje = false;
-let boja1 = "#943131";
-let boja2 = "#bad2da";
+let boja1 = "#ff7b63";
+let boja2 = "#00ffcc";
 let prikazanPotez = 0;
 let timer;
 
 // funkcija za crtanje tacke
 function nacrtajTacke(redovi, kolone)
 {
+  const veca = Math.max(redovi, kolone);
+  razmak = Math.min(56, Math.floor(600 / (veca - 1)));
   platno.width = razmak * (kolone - 1) + 2 * rub;
   platno.height = razmak * (redovi - 1) + 2 * rub;
   let y = rub;
@@ -42,7 +45,7 @@ function nacrtajTacke(redovi, kolone)
     let x = rub;
     for (let j = 0; j < kolone; j++) {
       ctx.beginPath();
-      ctx.arc(x, y, 5, 0, Math.PI * 2);
+      ctx.arc(x, y, razmak / 7, 0, Math.PI * 2);
       if (jeIzbacena({ red: i, kolona: j }, izbaceneTacke)) {
         ctx.strokeStyle = "#6b76a8";
         ctx.lineWidth = 1;
@@ -187,9 +190,17 @@ function nacrtajTrougao(a, b, c, boja)
   ctx.lineTo(x_b, y_b);
   ctx.lineTo(x_c, y_c);
   ctx.closePath();
+  ctx.fillStyle = boja;
+  ctx.globalAlpha = 0.25;
+  ctx.fill();
+  ctx.globalAlpha = 1;
   ctx.strokeStyle = boja;
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 3;
+  ctx.lineJoin = "round";
+  ctx.shadowColor = boja;
+  ctx.shadowBlur = 12;
   ctx.stroke();
+  ctx.shadowBlur = 0;
 }
 
 // prikaz igraca na potezu
@@ -198,15 +209,16 @@ function ispisiIgraca()
   naPotezu.textContent = "Na potezu: igrač " + igracNaPotezu;
   if (igracNaPotezu === 1) naPotezu.style.color = boja1;
   else naPotezu.style.color = boja2;
+  igra.className = "igra-" + igracNaPotezu;
 }
 
 function pojacajTacku(red, kolona)
 {
   const x = rub + kolona * razmak;
   const y = rub + red * razmak;
-  ctx.fillStyle = "#a07e63";
+  ctx.fillStyle = "white";
   ctx.beginPath();
-  ctx.arc(x, y, 5, 0, Math.PI * 2);
+  ctx.arc(x, y, razmak / 7, 0, Math.PI * 2);
   ctx.fill();
 }
 
@@ -240,6 +252,7 @@ function odigrajPotez(a, b, c)
       naPotezu.style.color = boja1;
     }
     naPotezu.textContent = `Pobjednik je igrač ${pobjednik}`;
+    igra.className = "igra-" + pobjednik;
   }
 }
 
@@ -263,7 +276,8 @@ function prikaziPoteze(n)
   obojiPotrosene(dio);
 }
 
-prviPotez.addEventListener("click", function(){
+prviPotez.addEventListener("click", function ()
+{
   if (igraUToku || uredjivanje || odigraniTrouglovi.length === 0) return;
   prikazanPotez = 1;
   prikaziPoteze(prikazanPotez);
@@ -314,3 +328,5 @@ function vratiTacku(t)
   }
   return lista;
 }
+
+nacrtajTacke(Number(brojRedova.value), Number(brojKolona.value));

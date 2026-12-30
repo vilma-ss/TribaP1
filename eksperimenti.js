@@ -3,6 +3,7 @@ let redovi, kolone, seed, posljednjiSeed;
 let pobjedeAI = [0, 0, 0]; //prvi preskace nulti indeks, AI prvi/drugi igrač
 let brOdigranih = [0, 0, 0]; //da se podijele ne prozore
 let poraziAI = [];
+let najduziPotez = 0;
 const pokreni = document.getElementById("pokretanje");
 const unosRedova = document.getElementById("redovi");
 const unosKolona = document.getElementById("kolone");
@@ -24,7 +25,10 @@ function odigrajPartiju(redovi, kolone, redniBrAI, seed)
     let drugi;
     while (true) {
         if (naPotezu === redniBrAI) {
+            const pocetak = performance.now();
             potez = najboljiPotez(redovi, kolone, odigrani);
+            const trajanje = performance.now() - pocetak;
+            if (trajanje > najduziPotez) najduziPotez = trajanje;
         }
         else {
             potez = slucajniPotez(redovi, kolone, odigrani);
@@ -39,6 +43,8 @@ function odigrajPartiju(redovi, kolone, redniBrAI, seed)
 
 pokreni.addEventListener("click", function ()
 {
+    najduziPotez = 0;
+    pokreni.disabled = true;
     prviPobjede.textContent = "";
     drugiPobjede.textContent = "";
     partijePrvi.textContent = "";
@@ -76,5 +82,7 @@ function ispisiRezultat()
     drugiPobjede.textContent = pobjedeAI[2];
     partijePrvi.textContent = brOdigranih[1];
     partijeDrugi.textContent = brOdigranih[2];
-    porazi.textContent = "Porazi (" + poraziAI.length + "):" + poraziAI.join(", ");
+    porazi.textContent = "Porazi (" + poraziAI.length + "): " + poraziAI.join(", ");
+    porazi.textContent += ". Najduži potez: " + Math.round(najduziPotez) + " ms";
+    pokreni.disabled = false;
 }

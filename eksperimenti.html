@@ -1,60 +1,75 @@
 <!DOCTYPE html>
 <html lang="bs">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eksperimenti</title>
-<script src="pravilaIgre.js" defer></script>
-<script src="slucajniIgrac.js" defer></script>
-<script src="aiIgrac.js" defer></script>
-<script src="eksperimenti.js" defer></script>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksperimenti</title>
+    <script src="pravilaIgre.js" defer></script>
+    <script src="slucajniIgrac.js" defer></script>
+    <script src="aiIgrac.js" defer></script>
+    <script src="eksperimenti.js" defer></script>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<header>
-<span class="logo">Triba</span>
-<a href="index.html">Igra</a>
-</header>
-<main>
-<!-- lijevo: postavke -->
-<section class="postavke">
-<h1>Eksperimenti</h1>
-<p class="opis">AI protiv slučajnog igrača. Kad je seed neparan, AI igra prvi, a kad je paran, drugi.</p>
-<div class="polja">
-<div>
-<label for="redovi">Broj redova</label>
-<input id="redovi" type="number" min="2" max="20" required>
-</div>
-<div>
-<label for="kolone">Broj kolona</label>
-<input id="kolone" type="number" min="2" max="20" required>
-</div>
-</div>
-<div class="polja">
-<div>
-<label for="broj-partija">Broj partija</label>
-<input id="broj-partija" type="number" min="1" max="1000" required>
-</div>
-<div>
-<label for="seed">Prvi seed</label>
-<input id="seed" type="number" required>
-</div>
-</div>
-<div class="dugmad">
-<button type="button" id="pokretanje" class="glavno">Pokreni</button>
-</div>
-</section>
-<!-- desno: rezultat -->
-<section class="tabla rezultat">
-<h2>Rezultat</h2>
-<p id="napredak"></p>
-<table>
-<tr><th>AI je</th><th>Pobjede</th><th>Partije</th></tr>
-<tr><td>prvi</td><td id="pobjede-prvi"></td><td id="partije-prvi"></td></tr>
-<tr><td>drugi</td><td id="pobjede-drugi"></td><td id="partije-drugi"></td></tr>
-</table>
-<p id="porazi"></p>
-</section>
-</main>
+    <header>
+        <span class="logo">Triba</span>
+        <a href="index.html">Igra</a>
+    </header>
+    <main>
+        <!-- lijevo: postavke -->
+        <section class="postavke">
+            <h1>Eksperimenti</h1>
+            <p class="opis">AI protiv slučajnog igrača. Kad je seed neparan, AI igra prvi, a kad je paran, drugi.</p>
+            <div class="polja">
+                <div>
+                    <label for="redovi">Broj redova</label>
+                    <input id="redovi" type="number" min="2" max="20" required>
+                </div>
+                <div>
+                    <label for="kolone">Broj kolona</label>
+                    <input id="kolone" type="number" min="2" max="20" required>
+                </div>
+            </div>
+            <div class="polja">
+                <div>
+                    <label for="broj-partija">Broj partija</label>
+                    <input id="broj-partija" type="number" min="1" max="1000" required>
+                </div>
+                <div>
+                    <label for="seed">Prvi seed</label>
+                    <input id="seed" type="number" value="1" required>
+                </div>
+            </div>
+            <div class="dugmad">
+                <button type="button" id="pokretanje" class="glavno">Pokreni</button>
+            </div>
+        </section>
+        <!-- desno: rezultat -->
+        <section class="tabla rezultat">
+            <h2>Rezultat</h2>
+            <p id="napredak"></p>
+            <table>
+                <tr>
+                    <th>AI je</th>
+                    <th>Pobjede</th>
+                    <th>Partije</th>
+                </tr>
+                <tr>
+                    <td>prvi</td>
+                    <td id="pobjede-prvi"></td>
+                    <td id="partije-prvi"></td>
+                </tr>
+                <tr>
+                    <td>drugi</td>
+                    <td id="pobjede-drugi"></td>
+                    <td id="partije-drugi"></td>
+                </tr>
+            </table>
+            <p id="porazi"></p>
+        </section>
+    </main>
 </body>
+
 </html>
