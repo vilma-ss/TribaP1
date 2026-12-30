@@ -23,6 +23,10 @@ function minmax(potezi, dubina, alfa = -1, beta = 1)
 
 function najboljiPotez(redovi, kolone, odigrani, izbacene = [])
 {
+    const neparnaDim = (kolone % 2 === 1 || redovi % 2 === 1) && kolone !== 1 && redovi !== 1;
+    if (neparnaDim && izbacene.length === 0 && odigrani.length % 2 === 0) {
+        return potezOgledala(redovi, kolone, odigrani);
+    }
     if (slobodneTacke(redovi, kolone, odigrani, izbacene).length > maxTacaka) {
         return slucajniPotez(redovi, kolone, odigrani, izbacene);
     }
@@ -93,4 +97,41 @@ function sNajvisePoteza(kandidati, brojevi)
         }
     }
     return najbolji;
+}
+
+function tackaUOgledalu(t, redovi, kolone)
+{
+    if (kolone % 2 === 1) {
+        return { red: t.red, kolona: kolone - 1 - t.kolona };
+    }
+    return { red: redovi - 1 - t.red, kolona: t.kolona };
+}
+
+function prviPotezOgledala(redovi, kolone)
+{
+    if (kolone % 2 === 1) {
+        const sredina = (kolone - 1) / 2;
+        return {
+            a: { red: 0, kolona: sredina },
+            b: { red: redovi - 1, kolona: sredina - 1 },
+            c: { red: redovi - 1, kolona: sredina + 1 }
+        };
+    }
+    const sredina = (redovi - 1) / 2;
+    return {
+        a: { red: sredina, kolona: 0 },
+        b: { red: sredina - 1, kolona: kolone - 1 },
+        c: { red: sredina + 1, kolona: kolone - 1 }
+    };
+}
+
+function potezOgledala(redovi, kolone, odigrani)
+{
+    if (odigrani.length === 0) return prviPotezOgledala(redovi, kolone);
+    const zadnji = odigrani[odigrani.length - 1];
+    return {
+        a: tackaUOgledalu(zadnji.a, redovi, kolone),
+        b: tackaUOgledalu(zadnji.b, redovi, kolone),
+        c: tackaUOgledalu(zadnji.c, redovi, kolone)
+    };
 }
