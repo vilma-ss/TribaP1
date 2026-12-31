@@ -191,7 +191,7 @@ function prikaziIzbor() {
     ctx.arc(
       rub + tacka.kolona * razmak,
       rub + tacka.red * razmak,
-      razmak / 4,
+      razmak / 5.5,
       0,
       Math.PI * 2,
     );
