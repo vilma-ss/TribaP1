@@ -49,8 +49,8 @@ header {
 }
 
 nav {
-    display: flex;
-    gap: 24px;
+  display: flex;
+  gap: 24px;
 }
 
 main {
@@ -167,7 +167,6 @@ button:hover {
   background-color: rgba(10, 14, 39, 0.75);
   border: 1px solid #075658;
   border-radius: 20px;
-  box-shadow: 0 0 40px rgba(0, 255, 204, 0.12);
 }
 
 #platno {
@@ -280,28 +279,99 @@ button:disabled {
 }
 
 #ispis {
-    max-height: 400px;
-    overflow-y: auto;
+  max-height: 400px;
+  overflow-y: auto;
 }
 
 .legenda {
-    list-style: none;
-    padding: 0;
-    margin: 24px 0 12px;
-    color: #a9b0c6;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 12px;
+  color: #a9b0c6;
 }
 
 .legenda li {
-    margin-bottom: 8px;
+  margin-bottom: 8px;
 }
 
 .legenda b {
-    display: inline-block;
-    width: 28px;
-    color: #00ffcc;
+  display: inline-block;
+  width: 28px;
+  color: #00ffcc;
 }
 
 #ispis {
-    max-height: 400px;
-    overflow-y: auto;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* uski ekrani */
+.znak {
+  white-space: nowrap;
+}
+
+.tabla {
+  max-width: 100%;
+}
+
+#platno {
+  max-width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+
+#reset {
+  flex: 0 0 90px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 14px 16px;
+  }
+
+  nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  main {
+    gap: 28px;
+    padding: 24px 12px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  #na-potezu {
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .znak {
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+
+  .tabla,
+  .rezultat {
+    padding: 14px;
+  }
+
+  button {
+    padding: 11px 8px;
+  }
+
+  #reset {
+    flex-basis: 70px;
+  }
+
+  th,
+  td {
+    padding: 10px 6px;
+  }
+
+  td {
+    font-size: 15px;
+  }
 }
