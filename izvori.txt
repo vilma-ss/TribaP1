@@ -1,8 +1,0 @@
-https://pypy.org/compat.html -- zasto pypy nije dobra opcija
-https://www.sunshine2k.de/articles/Notes_PerpDotProduct_R2.pdf //perp vektorski proizvod za tacke na istoj pravoj
-https://mlforbeginners.com/cross-product-of-2d-vectors-complete-guide/ // isto
-https://strncat.github.io/jekyll/update/2020/04/08/line-segment-intersection.html // kad se duzi sijeku, za trougle
-za pseudorandom generator:
-1. Guy L. Steele, Doug Lea, and Christine H. Flood. 2014. Fast splittable pseudorandom number generators. In Proceedings of the 2014 ACM International Conference on Object Oriented Programming Systems Languages & Applications (OOPSLA '14). Association for Computing Machinery, New York, NY, USA, 453–472. https://doi.org/10.1145/2660193.2660195
-2. Miješanje bitova: 32-bitna verzija preuzima završni dio funkcije MurmurHash3, čiji je autor Austin Appleby.
-3. JavaScript kod koji prepisuješ: objavio ga je GitHub korisnik bryc. Ko je izabrao brojeve 0x21f0aaad i 0x735a2d97, na stranici ne piše, pa ni ti ne moraš navoditi.
